@@ -14,3 +14,10 @@
 - **Free tier** — the no-cost level of a service, with daily limits. Gemini's free tier may use what you send to improve Google's products; the paid tier doesn't.
 - **Bake-off** — a side-by-side test of two options on the same photos to see which is better.
 - **Found / Wrong score** — "found" is how many of the real items the AI spotted; "wrong" is how much of its list isn't really there.
+- **Preview link** — a private web address Vercel makes for each sprint's work in progress, posted on the pull request, so you can try it before it goes to the main link.
+- **Deployment Protection** — a Vercel setting that makes visitors log in to Vercel before opening a link. Turned off so the link opens on your phone; our own passcode still protects the AI.
+- **Stand-in reader / test answers** — fake AI that always gives the same pre-written answers, so the team can test the app without using real AI or the free quota.
+- **Passed QA vs. accepted** — "passed QA" means our independent tester checked every promise in the story; "accepted" means you tried it and said yes. Only you can accept.
+- **Carried over** — a story that isn't finished this sprint and goes back to the top of the list for the next one.
+- **Over-blocking** — when a safety check hides a recipe that was actually fine (e.g. "the milk" meaning coconut milk). Annoying but safe; the opposite mistake could hurt someone.
+- **Free quota** — how many AI requests Google's free tier allows per day. Past it, the app says "today's limit is used up" instead of charging anything.
