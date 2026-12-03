@@ -108,6 +108,30 @@ describe('recipes (S-00-5)', () => {
     s = run(s, { type: 'recipesRequested', request: req, more: false }, { type: 'recipesLoaded', response: response('d'), more: false });
     expect(s.recipes.shownIds).toEqual(['d']);
   });
+
+  it('recipes on screen are re-checked by core when diet settings change, and when they arrive (safety rule)', () => {
+    const withIngredients = (id: string, names: string[]): RankedRecipe => ({
+      ...ranked(id),
+      recipe: { ...ranked(id).recipe, title: id, ingredients: names.map((name) => ({ name })) },
+    });
+    const loaded: RecipesResponse = {
+      recipes: [withIngredients('omelette', ['eggs', 'cheddar']), withIngredients('satay', ['chicken', 'peanut butter']), withIngredients('rice', ['rice'])],
+      dropped: 0,
+      model: 'm',
+    };
+    let s = run(start(), { type: 'recipesRequested', request: req, more: false }, { type: 'recipesLoaded', response: loaded, more: false });
+    expect(s.recipes.list.map((r) => r.recipe.id)).toEqual(['omelette', 'satay', 'rice']);
+    s = run(s, { type: 'toggleDiet', diet: 'vegetarian' });
+    expect(s.recipes.list.map((r) => r.recipe.id)).toEqual(['omelette', 'rice']);
+    s = run(s, { type: 'addAvoid', text: 'cheese' });
+    expect(s.recipes.list.map((r) => r.recipe.id)).toEqual(['rice']);
+
+    // Diet changed while the request was in flight: the late answer is filtered too.
+    let t = run(start(), { type: 'recipesRequested', request: req, more: false }, { type: 'toggleDiet', diet: 'peanut-free' });
+    t = run(t, { type: 'recipesLoaded', response: loaded, more: false });
+    expect(t.recipes.list.map((r) => r.recipe.id)).toEqual(['omelette', 'rice']);
+    expect(t.recipes.shownIds).toEqual(['omelette', 'satay', 'rice']);
+  });
 });
 
 describe('bake-off (S-00-2)', () => {

@@ -135,3 +135,12 @@ export function matchRecipes(
   );
   return { ranked, dropped };
 }
+
+/**
+ * Re-check already-ranked recipes against the current diet profile. The app
+ * calls this when recipes arrive and whenever diet settings change, so a list
+ * fetched under looser settings is never shown under stricter ones.
+ */
+export function keepDietSafe(ranked: readonly RankedRecipe[], profile: DietProfile): RankedRecipe[] {
+  return ranked.filter((r) => checkRecipe(r.recipe, profile).ok);
+}

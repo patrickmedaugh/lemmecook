@@ -3,7 +3,7 @@
 import type { DietProfile, Ingredient, RankedRecipe, ReadProgress, ReaderResult, ReaderScore } from '@lemmecook/core';
 import { DEFAULT_ON_DEVICE_MODEL, type OnDeviceModelId } from '@lemmecook/vision';
 import type { UiError } from '../lib/client';
-import { detectedToIngredients, mergeIngredients, normalizeName, parseIngredientList } from '../lib/food';
+import { detectedToIngredients, keepDietSafe, mergeIngredients, normalizeName, parseIngredientList } from '../lib/food';
 import { scoreRound } from '../lib/bakeoffScore';
 import type { Screen } from '../testHook';
 import type { Action, ReaderSlot, Tick } from './actions';
@@ -105,6 +105,14 @@ export function initialState(data: InitialData): AppState {
 
 const uniq = (list: string[]): string[] => [...new Set(list)];
 
+/**
+ * New diet settings: recipes already on screen are re-checked by core, so a
+ * list fetched under looser settings never shows under stricter ones.
+ */
+function withDiet(state: AppState, diet: DietProfile): AppState {
+  return { ...state, diet, recipes: { ...state.recipes, list: keepDietSafe(state.recipes.list, diet) } };
+}
+
 function updateRun(state: AppState, slot: ReaderSlot, patch: Partial<ReaderRun>): AppState {
   const bakeoff = { ...state.bakeoff, [slot]: { ...state.bakeoff[slot], ...patch } };
   return { ...state, bakeoff: saveRound(bakeoff) };
@@ -189,7 +197,7 @@ export function reducer(state: AppState, action: Action): AppState {
     case 'toggleDiet': {
       const has = state.diet.diets.includes(action.diet);
       const diets = has ? state.diet.diets.filter((d) => d !== action.diet) : [...state.diet.diets, action.diet];
-      return { ...state, diet: { ...state.diet, diets } };
+      return withDiet(state, { ...state.diet, diets });
     }
 
     case 'addAvoid': {
@@ -198,11 +206,11 @@ export function reducer(state: AppState, action: Action): AppState {
         .map((s) => s.trim())
         .filter(Boolean);
       if (names.length === 0) return state;
-      return { ...state, diet: { ...state.diet, avoid: uniq([...state.diet.avoid, ...names]) } };
+      return withDiet(state, { ...state.diet, avoid: uniq([...state.diet.avoid, ...names]) });
     }
 
     case 'removeAvoid':
-      return { ...state, diet: { ...state.diet, avoid: state.diet.avoid.filter((a) => a !== action.name) } };
+      return withDiet(state, { ...state.diet, avoid: state.diet.avoid.filter((a) => a !== action.name) });
 
     case 'recipesRequested': {
       const r = action.request;
@@ -224,8 +232,10 @@ export function reducer(state: AppState, action: Action): AppState {
     }
 
     case 'recipesLoaded': {
-      const list = action.response.recipes;
-      const ids = list.map((r) => r.recipe.id);
+      // The server already ran core's checks with the diet sent; re-check with
+      // the current one in case it changed while the request was in flight.
+      const list = keepDietSafe(action.response.recipes, state.diet);
+      const ids = action.response.recipes.map((r) => r.recipe.id);
       return {
         ...state,
         recipes: {

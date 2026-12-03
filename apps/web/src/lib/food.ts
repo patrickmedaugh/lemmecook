@@ -9,6 +9,7 @@ export {
   combineScores,
   detectedToIngredients,
   hasAllergy,
+  keepDietSafe,
   meetsPassMark,
   mergeIngredients,
   needsCheck,

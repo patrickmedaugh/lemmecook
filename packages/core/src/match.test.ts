@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_STAPLES,
   checkRecipe,
+  keepDietSafe,
   matchRecipes,
   normalizeName,
   parseIngredientList,
@@ -161,5 +162,31 @@ describe('matchRecipes never returns a recipe that breaks the diet (S-00-4 AC3)'
     expect(ranked).toEqual([]);
     expect(dropped[0]).toMatchObject({ reason: 'diet' });
     expect(checkRecipe(r, profile).ok).toBe(false);
+  });
+});
+
+describe('keepDietSafe: re-check a shown list when diet settings change', () => {
+  const list = matchRecipes(
+    [
+      recipe('Omelette', ['eggs', 'scallions', 'cheddar']),
+      recipe('Peanut noodles', ['rice noodles', 'peanut butter', 'scallions']),
+      recipe('Rice bowl', ['rice', 'scallions']),
+    ],
+    ['eggs', 'scallions', 'cheddar', 'rice', 'rice noodles', 'peanut butter'],
+    STAPLES,
+    NONE,
+  ).ranked;
+
+  it('keeps everything with no restrictions, in the same order', () => {
+    expect(keepDietSafe(list, NONE)).toEqual(list);
+  });
+
+  it('drops recipes that break a newly added diet or allergy', () => {
+    const titles = (p: DietProfile) => keepDietSafe(list, p).map((r) => r.recipe.title);
+    expect(titles({ diets: ['vegan'], avoid: [] })).toContain('Rice bowl');
+    expect(titles({ diets: ['vegan'], avoid: [] })).not.toContain('Omelette');
+    expect(titles({ diets: ['peanut-free'], avoid: [] })).not.toContain('Peanut noodles');
+    expect(titles({ diets: [], avoid: ['cheese'] })).not.toContain('Omelette');
+    expect(titles({ diets: [], avoid: ['cheese'] })).toContain('Rice bowl');
   });
 });

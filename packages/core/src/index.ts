@@ -37,7 +37,7 @@ export {
   extractJson,
   plainListToDetected,
 } from './list.js';
-export { MAX_MISSING, matchRecipes, type DroppedRecipe, type MatchResult } from './match.js';
+export { MAX_MISSING, keepDietSafe, matchRecipes, type DroppedRecipe, type MatchResult } from './match.js';
 export {
   ON_DEVICE_PASS_MARK,
   scoreReader,
