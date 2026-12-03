@@ -46,3 +46,12 @@ export {
   meetsPassMark,
   type TickMark,
 } from './score.js';
+export {
+  validateLabels,
+  scoreBakeoff,
+  formatEvalRow,
+  insertEvalRow,
+  type PhotoLabels,
+  type BakeoffRun,
+  type BakeoffResult,
+} from './bakeoff.js';

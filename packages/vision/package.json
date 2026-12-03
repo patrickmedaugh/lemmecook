@@ -13,5 +13,8 @@
   },
   "dependencies": {
     "@lemmecook/core": "*"
+  },
+  "scripts": {
+    "bakeoff": "node scripts/bakeoff.ts"
   }
 }
