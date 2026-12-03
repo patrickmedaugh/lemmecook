@@ -4,7 +4,7 @@
 import { DIET_LABELS, type DietId, type RecipesRequest } from '@lemmecook/core';
 import type { GeminiRequest } from './types.js';
 
-export const PROMPT_VERSION = 'v1';
+export const PROMPT_VERSION = 'v2';
 
 export const SCAN_SYSTEM_PROMPT = [
   'You list the food in a photo of a fridge, freezer, pantry or kitchen counter.',
@@ -52,6 +52,7 @@ export const RECIPES_SYSTEM_PROMPT = [
   '- Never use anything the diet rules or the "never use" list forbid — not even as an optional garnish, a stock, a sauce or a topping.',
   '- Ingredient "name" is a plain generic name only (e.g. "green onions", "cheddar", "olive oil"), no brands, no amounts, no preparation words. Put amounts in "quantity" (e.g. "2", "1 cup", "200 g").',
   '- Prefer recipes that use more of the listed ingredients. Make them varied (different dishes and cooking styles). Realistic home cooking, clear steps.',
+  '- In the title, summary and steps, refer to each ingredient by its exact listed name (say "gluten-free pasta", "coconut milk", "vegetable stock" — never just "the pasta", "the milk", "the stock"). Never use brand names. Every food the steps use must be in "ingredients".',
   '- Do not repeat any recipe in the "already shown" list.',
   '- Answer only with JSON that matches the schema: 8 recipes.',
 ].join('\n');

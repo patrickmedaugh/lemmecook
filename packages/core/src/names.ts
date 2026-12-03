@@ -225,40 +225,31 @@ export function analyzeName(input: string): NameAnalysis {
 
   const words = cleaned.split(' ').filter(Boolean);
   const removed = new Set<FoodTag>();
-  let i = 0;
-  while (i < words.length) {
-    let matched = false;
-    for (let len = Math.min(MAX_PHRASE_WORDS, words.length - i); len >= 1; len--) {
-      const entry = lookupKey(words.slice(i, i + len).join(' '));
-      if (entry) {
-        add(entry);
-        i += len;
-        matched = true;
-        break;
-      }
-    }
-    if (matched) continue;
-    const word = words[i] ?? '';
-    const freeFrom = FREE_FROM[word];
-    const genericFree = /^([a-z']+)-free$/.exec(word);
-    if (freeFrom) {
-      for (const t of freeFrom) removed.add(t);
-      result.claimWords.push(word);
-    } else if (genericFree?.[1]) {
-      // "anchovy-free", "pork-free": a claim about a food we know.
-      const claimed = lookupKey(genericFree[1]);
-      if (claimed) {
-        for (const t of claimed.tags) result.claimedAbsent.add(t);
+  matchWords(
+    words,
+    (entry) => add(entry),
+    (word) => {
+      const freeFrom = FREE_FROM[word];
+      const genericFree = /^([a-z']+)-free$/.exec(word);
+      if (freeFrom) {
+        for (const t of freeFrom) removed.add(t);
         result.claimWords.push(word);
-        result.unverifiedClaim = true;
-      } else {
+      } else if (genericFree?.[1]) {
+        // "anchovy-free", "pork-free": a claim about a food we know.
+        const claimed = lookupKey(genericFree[1]);
+        if (claimed) {
+          for (const t of claimed.tags) result.claimedAbsent.add(t);
+          result.claimWords.push(word);
+          result.unverifiedClaim = true;
+        } else {
+          result.unknownWords.push(word);
+        }
+      } else if (!MODIFIERS.has(word) && !STOPWORDS.has(word) && !/^[\d./%-]+$/.test(word)) {
         result.unknownWords.push(word);
       }
-    } else if (!MODIFIERS.has(word) && !STOPWORDS.has(word) && !/^[\d./%-]+$/.test(word)) {
-      result.unknownWords.push(word);
-    }
-    i += 1;
-  }
+    },
+    (word) => word in FREE_FROM || /-free$/.test(word) || MODIFIERS.has(word),
+  );
   if (removed.size > 0) {
     for (const tag of removed) {
       if (result.tags.delete(tag)) {
@@ -281,18 +272,82 @@ export interface TextMention {
 }
 
 /**
- * Words in steps that look like foods but are tools or verbs here
- * ("stock pot", "cream the butter", "toast the seeds", "loaf tin").
+ * Only verbs at the very start of a sentence ("Toast the seeds", "Cream the
+ * sugar and margarine"). Conservative: nothing that could be a food is ever
+ * removed — "whip the cream", "eggs on toast", "a stock pot" all still count.
  */
-const NOT_FOOD_IN_TEXT: RegExp[] = [
-  /\bstock ?pots?\b/g,
-  /\b(fish|egg|cheese|pasta|bread|meat|pizza|cake|cookie|biscuit|muffin|loaf|pie|rice|butter|nut|pepper|salt|milk|honey) (slice|spatula|timer|grater|cloth|knife|knives|cracker|mill|grinder|thermometer|mallet|tin|tins|pan|pans|dish|stone|cutter|cutters|sheet|sheets|cooker|machine|pot|kettle|ring|rings|cup|cups|poacher|slicer|dipper|bag|paper|tray|board|mould|mold|rack|press|frother|bowl)\b/g,
-  /\bcheese ?cloth\b/g,
-  /\bnutcracker\b/g,
-  /\b(cream|creamed|creaming) (the|together|until|with)\b/g,
-  /\b(toast|toasted|toasting) (the|them|it|in|on|until|for|lightly|briefly|gently|a|each|both|until)\b/g,
-  /\bbutter (the|a|your|some) (pan|dish|tin|ramekin|ramekins|mould|mold|baking)/g,
-];
+const IMPERATIVE_VERBS = /(^|[.!?;:\n]\s*)(toast|cream)(?= (the|them|it|lightly|gently|briefly|together)\b)/g;
+
+/** Multi-word names written as one word ("fishsauce"). */
+const DESPACED = new Map<string, FoodEntry>();
+for (const [key, entry] of EXACT) {
+  if (!key.includes(' ')) continue;
+  const joined = key.replace(/[ -]/g, '');
+  if (joined.length >= 6 && !EXACT.has(joined) && !DESPACED.has(joined)) DESPACED.set(joined, entry);
+}
+
+/** Every way to read a word's hyphens as hyphens or spaces (at most 4 hyphens). */
+function hyphenVariants(word: string): string[] {
+  const parts = word.split('-');
+  if (parts.length < 2 || parts.length > 5) return [];
+  const out: string[] = [];
+  for (let mask = 0; mask < 1 << (parts.length - 1); mask++) {
+    let v = parts[0] ?? '';
+    for (let k = 1; k < parts.length; k++) v += (mask & (1 << (k - 1)) ? ' ' : '-') + (parts[k] ?? '');
+    if (v !== word) out.push(v);
+  }
+  return out;
+}
+
+/**
+ * Greedy longest-phrase matching over words. A word with a hyphen that isn't
+ * itself a known name is retried as separate words ("fish-sauce" ->
+ * "fish sauce"); a known compound written as one word is found too.
+ */
+function matchWords(
+  input: string[],
+  onEntry: (entry: FoodEntry, phrase: string) => void,
+  onOther: (word: string) => void,
+  keepHyphenated: (word: string) => boolean,
+): void {
+  const words = [...input];
+  let i = 0;
+  while (i < words.length) {
+    let matched = false;
+    for (let len = Math.min(MAX_PHRASE_WORDS, words.length - i); len >= 1; len--) {
+      const phrase = words.slice(i, i + len).join(' ');
+      const entry = lookupKey(phrase);
+      if (entry) {
+        onEntry(entry, phrase);
+        i += len;
+        matched = true;
+        break;
+      }
+    }
+    if (matched) continue;
+    const word = words[i] ?? '';
+    if (word.includes('-')) {
+      // "plant-based-burger" -> "plant-based burger": try each hyphen as a space.
+      const variant = hyphenVariants(word).map((v) => lookupKey(v)).find(Boolean);
+      if (variant) {
+        onEntry(variant, word);
+        i += 1;
+        continue;
+      }
+    }
+    if (word.includes('-') && !keepHyphenated(word)) {
+      const parts = word.split('-').filter(Boolean);
+      if (parts.length > 1) {
+        words.splice(i, 1, ...parts);
+        continue;
+      }
+    }
+    const joined = DESPACED.get(word) ?? DESPACED.get(singularizeWord(word));
+    if (joined) onEntry(joined, word);
+    else onOther(word);
+    i += 1;
+  }
+}
 
 /**
  * Every known food named in a piece of text, longest phrase first
@@ -301,27 +356,19 @@ const NOT_FOOD_IN_TEXT: RegExp[] = [
  */
 export function scanText(text: string): TextMention[] {
   let s = text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  s = s.replace(/[’‘`]/g, "'").replace(/&/g, ' and ');
-  for (const re of NOT_FOOD_IN_TEXT) s = s.replace(re, ' | ');
-  s = s.replace(/[.,;:!?()[\]{}"/]+/g, ' | ').replace(/[^a-z0-9'| -]+/g, ' ');
+  s = s.replace(/[’‘`]/g, "'").replace(/[‐‑‒–—]/g, '-').replace(/&/g, ' and ');
+  s = s.replace(IMPERATIVE_VERBS, '$1 ');
+  s = s.replace(/[.,;:!?()[\]{}"/\n\r]+/g, ' | ').replace(/[^a-z0-9'| -]+/g, ' ');
   const mentions: TextMention[] = [];
   for (const chunk of s.split('|')) {
-    const words = chunk.split(/\s+/).filter(Boolean).map((w) => w.replace(/^-+|-+$/g, '')).filter(Boolean);
-    let i = 0;
-    while (i < words.length) {
-      let matched = false;
-      for (let len = Math.min(MAX_PHRASE_WORDS, words.length - i); len >= 1; len--) {
-        const phrase = words.slice(i, i + len).join(' ');
-        const entry = lookupKey(phrase);
-        if (entry) {
-          mentions.push({ phrase: keyOf(phrase), entry });
-          i += len;
-          matched = true;
-          break;
-        }
-      }
-      if (!matched) i += 1;
-    }
+    const words = chunk.split(/\s+/).map((w) => w.replace(/^-+|-+$/g, '')).filter(Boolean);
+    matchWords(
+      words,
+      (entry, phrase) => mentions.push({ phrase: keyOf(phrase), entry }),
+      () => {},
+      // "egg-free", "gluten-free" are claims, not foods.
+      (word) => /-free$/.test(word),
+    );
   }
   return mentions;
 }

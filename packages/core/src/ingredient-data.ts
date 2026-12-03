@@ -197,12 +197,12 @@ item('beef stock | beef broth, beef bouillon, beef stock cube, beef consomme, co
   gluten: 'stock cubes and ready-made stock often contain wheat',
 }, ['beef']);
 item('bone broth', ['animal'], { animal: 'bone broth is made from animal bones' });
-item('stock | broth, stock pot, bouillon', ['animal', 'gluten', 'dairy'], {
+item('stock | broth, stock pot, stock pots, bouillon, better than bouillon, swanson, swanson broth, knorr stock pot', ['animal', 'gluten', 'dairy'], {
   animal: 'stock is often made from meat; ask for vegetable stock',
   gluten: 'stock cubes often contain wheat',
   dairy: 'stock cubes often contain milk',
 });
-item('stock cubes | stock cube, bouillon cubes, bouillon cube, oxo, knorr stock cube, knorr', ['animal', 'gluten', 'dairy'], {
+item('stock cubes | stock cube, bouillon cubes, bouillon cube, oxo, oxo cube, knorr stock cube, knorr, maggi cube, maggi stock cube', ['animal', 'gluten', 'dairy'], {
   animal: 'stock cubes are often made from meat',
   gluten: 'stock cubes often contain wheat',
   dairy: 'stock cubes often contain milk',
@@ -212,7 +212,7 @@ item('vegetable stock cubes | vegetable stock cube, vegetable bouillon cube, veg
   dairy: 'stock cubes often contain milk',
 });
 item('*vegetable stock | vegetable broth, veggie stock, veg stock, veggie broth', []);
-item('gravy | gravy granules, bisto', ['animal', 'gluten'], {
+item('gravy | gravy granules, bisto, bisto gravy, gravy mix', ['animal', 'gluten'], {
   animal: 'gravy is usually made from meat juices',
   gluten: 'gravy is usually thickened with wheat flour',
 });
@@ -250,7 +250,7 @@ block({ tags: ['fish'], groups: ['fish', 'seafood'] }, `
   fish stock | fish broth
   dashi | dashi stock, hondashi
 `);
-item('fish sauce | nam pla, nuoc mam, patis', ['fish'], { fish: 'fish sauce is made from fermented fish' }, ['fish']);
+item('fish sauce | nam pla, nuoc mam, patis, red boat, red boat fish sauce, three crabs, squid brand, squid brand fish sauce, tiparos, megachef fish sauce', ['fish'], { fish: 'fish sauce is made from fermented fish' }, ['fish']);
 item('worcestershire sauce | worcester sauce, worcestershire, lea and perrins', ['fish', 'gluten', 'soy'], {
   fish: 'Worcestershire sauce contains anchovies',
   gluten: 'Worcestershire sauce often contains malt vinegar (barley)',
@@ -311,14 +311,14 @@ item('thai curry paste | red curry paste, green curry paste, yellow curry paste,
 block({ tags: ['dairy'], groups: ['dairy', 'milk'] }, `
   *milk | whole milk, cow's milk, cows milk, skim milk, skimmed milk, semi-skimmed milk, 2% milk, low-fat milk, full-fat milk, dairy milk, fresh milk
   buttermilk
-  *butter | unsalted butter, salted butter, butter block
+  *butter | unsalted butter, salted butter, butter block, lurpak, kerrygold, anchor butter, dairy butter, brown butter, beurre noisette
   ghee | clarified butter
   *cream | heavy cream, double cream, single cream, whipping cream, light cream, heavy whipping cream, thickened cream, pouring cream, fresh cream
   whipped cream | squirty cream, cool whip > cream
   *sour cream | soured cream
   creme fraiche
   half and half > cream
-  *cream cheese | philadelphia, philly, soft cheese, neufchatel
+  *cream cheese | philadelphia, philly, soft cheese, neufchatel, boursin, laughing cow
   *cheese | cheese slices, grated cheese, shredded cheese
   *cheddar | cheddar cheese, sharp cheddar, mature cheddar, mild cheddar > cheese
   *mozzarella | mozzarella cheese, fresh mozzarella, buffalo mozzarella, mozzarella balls > cheese
@@ -383,7 +383,7 @@ item('pesto | basil pesto, pesto sauce, pesto genovese', ['dairy', 'tree-nut', '
   'tree-nut': 'pesto contains pine nuts (sometimes other nuts)',
   animal: 'pesto contains Parmesan, made with animal rennet',
 });
-item('chocolate | dark chocolate, chocolate bar, baking chocolate, plain chocolate, semi-sweet chocolate, bittersweet chocolate', ['dairy', 'soy'], {
+item('chocolate | dark chocolate, chocolate bar, baking chocolate, plain chocolate, semi-sweet chocolate, bittersweet chocolate, hershey\'s, hersheys, lindt, ghirardelli, toblerone, cadbury, dairy milk chocolate', ['dairy', 'soy'], {
   dairy: 'chocolate often contains milk',
   soy: 'chocolate often contains soy lecithin',
 });
@@ -409,7 +409,7 @@ block({ tags: ['egg'], groups: ['egg', 'eggs'] }, `
   hard-boiled eggs | boiled eggs, hard boiled eggs > eggs
   meringue
 `);
-item('*mayonnaise | mayo, hellmanns, hellmann\'s, miracle whip, kewpie', ['egg'], { egg: 'mayonnaise is made with egg' });
+item('*mayonnaise | mayo, hellmanns, hellmann\'s, best foods, duke\'s, dukes mayonnaise, miracle whip, kewpie, regular mayonnaise', ['egg'], { egg: 'mayonnaise is made with egg' });
 item('aioli', ['egg'], { egg: 'aioli is made with egg' });
 item('tartar sauce | tartare sauce', ['egg'], { egg: 'tartar sauce is made with mayonnaise (egg)' });
 item('egg noodles', ['egg', 'gluten'], {}, ['noodles']);
@@ -508,7 +508,7 @@ block({ tags: ['gluten'], groups: ['gluten', 'wheat'] }, `
   soba | soba noodles > noodles
   lo mein noodles | chow mein noodles > noodles
   gnocchi
-  dumplings | dumpling wrappers, wonton wrappers, gyoza wrappers, wontons
+  dumpling wrappers | wonton wrappers, gyoza wrappers, dumpling skins
   pizza dough | pizza base, pizza crust
   pie crust | pastry, shortcrust pastry, pie dough, pastry case
   filo pastry | filo, phyllo, phyllo pastry, phyllo dough
@@ -522,7 +522,18 @@ block({ tags: ['gluten'], groups: ['gluten', 'wheat'] }, `
   beer | ale, lager, stout, ipa
   stuffing | stuffing mix
   yeast extract | marmite, vegemite
-  batter mix | pancake batter mix
+  batter mix | pancake batter mix, bisquick
+  matzo | matzah, matzo meal, matzo crackers
+  farina | cream of wheat
+  kamut | khorasan wheat
+  einkorn
+  triticale
+  wheat berries
+  graham flour
+  wafers | ice cream wafers, wafer
+  bao buns | bao, steamed buns
+  rice krispies | rice bubbles
+  pringles
   pancake mix
   taco shells | hard taco shells
 `);
@@ -546,7 +557,7 @@ item('cookies | biscuits, oreos, digestive biscuits, graham crackers', ['gluten'
 item('cake | sponge cake, sponge', ['gluten', 'dairy', 'egg'], { dairy: 'cake usually contains butter or milk', egg: 'cake usually contains egg' });
 item('ladyfingers | savoiardi, sponge fingers', ['gluten', 'egg'], { egg: 'ladyfingers contain egg' });
 item('pancakes | crepes, waffles', ['gluten', 'dairy', 'egg'], { dairy: 'pancakes usually contain milk', egg: 'pancakes usually contain egg' });
-item('soy sauce | shoyu, light soy sauce, dark soy sauce, soya sauce, kikkoman', ['soy', 'gluten'], {
+item('soy sauce | shoyu, light soy sauce, dark soy sauce, soya sauce, kikkoman, kikkoman soy sauce, lee kum kee soy sauce, pearl river bridge, regular soy sauce', ['soy', 'gluten'], {
   gluten: 'soy sauce is made with wheat',
 }, ['soy']);
 item('gluten-free soy sauce | gluten-free tamari, tamari gluten-free, gluten-free soya sauce', ['soy'], {}, ['soy']);
@@ -568,6 +579,33 @@ item('steak sauce | brown sauce, hp sauce, a1 sauce', ['gluten', 'fish'], {
   fish: 'steak sauce often contains anchovies',
 });
 item('taco seasoning | fajita seasoning, taco seasoning mix', ['gluten'], { gluten: 'seasoning mixes often contain wheat flour' });
+
+
+// Gluten carriers that show up in steps (QA B7). Mixtures and baked goods
+// also get what they usually contain.
+item('dumplings | wontons, gyoza, potstickers, dim sum, dumpling', ['gluten', 'meat', 'shellfish', 'egg'], {
+  meat: 'dumplings are often filled with pork',
+  shellfish: 'dumplings are often filled with shrimp',
+  egg: 'dumpling dough or filling often contains egg',
+});
+item('roux | white roux, blonde roux, brown roux', ['gluten', 'dairy'], { gluten: 'roux is made with wheat flour', dairy: 'roux is usually made with butter' });
+item('batter | pancake batter, tempura, tempura batter, beer batter', ['gluten', 'egg', 'dairy'], {
+  gluten: 'batter is usually made with wheat flour',
+  egg: 'batter often contains egg',
+  dairy: 'batter often contains milk',
+});
+item('dough | bread dough, pastry dough', ['gluten'], { gluten: 'dough is usually made with wheat flour' });
+item('crumble | crumble topping', ['gluten', 'dairy'], { gluten: 'crumble topping is made with flour', dairy: 'crumble topping is made with butter' });
+item('scones', ['gluten', 'dairy', 'egg'], { dairy: 'scones contain butter and milk', egg: 'scones often contain egg' });
+item('muffins', ['gluten', 'dairy', 'egg'], { dairy: 'muffins usually contain milk or butter', egg: 'muffins usually contain egg' });
+item('pizza | pizzas', ['gluten', 'dairy'], { dairy: 'pizza usually has cheese' });
+// Brand-name sweets and snacks (QA S6).
+item("reese's | reeses, reese's peanut butter cups, peanut butter cups", ['peanut', 'dairy', 'soy'], {}, ['nuts']);
+item('snickers', ['peanut', 'dairy', 'soy', 'egg'], {}, ['nuts']);
+item("m&m's | m and m's, m&ms, m and ms", ['dairy', 'soy', 'peanut'], { peanut: "M&M's may contain peanuts" });
+item('kit kat | kitkat', ['gluten', 'dairy', 'soy'], {});
+item('knox gelatin | knox', ['animal'], { animal: 'gelatin is made from animal bones and skin' });
+item('gardein | morningstar, morningstar farms, tofurky', ['soy', 'gluten', 'egg'], { egg: 'some of these products contain egg' });
 
 // ---------------------------------------------------------------------------
 // Tree nuts and peanuts
@@ -596,11 +634,11 @@ block({ tags: ['tree-nut'], groups: ['nuts', 'nut', 'tree nuts', 'tree nut'] }, 
   almond extract | almond essence
   frangipane
 `);
-item('nutella | hazelnut spread, chocolate hazelnut spread', ['tree-nut', 'dairy', 'soy'], { dairy: 'Nutella contains milk', soy: 'Nutella contains soy lecithin' }, ['nuts']);
+item('nutella | hazelnut spread, chocolate hazelnut spread, ferrero rocher, kinder bueno', ['tree-nut', 'dairy', 'soy'], { dairy: 'Nutella contains milk', soy: 'Nutella contains soy lecithin' }, ['nuts']);
 item('nuts | mixed nuts, nut mix, trail mix', ['tree-nut', 'peanut'], { peanut: 'mixed nuts often include peanuts' }, ['nuts', 'nut']);
 item('nougat', ['tree-nut', 'egg', 'honey'], {}, ['nuts']);
 item('baklava', ['tree-nut', 'gluten', 'dairy', 'honey'], {}, ['nuts']);
-item('vegan cheese | dairy-free cheese, plant-based cheese, cashew cheese', ['tree-nut', 'soy'], {
+item('vegan cheese | dairy-free cheese, plant-based cheese, cashew cheese, daiya, violife, follow your heart', ['tree-nut', 'soy'], {
   'tree-nut': 'vegan cheese is often made from cashews',
   soy: 'vegan cheese often contains soy',
 });
@@ -620,7 +658,7 @@ block({ tags: ['soy'], groups: ['soy', 'soya'] }, `
   edamame | edamame beans
   *tofu | firm tofu, silken tofu, extra-firm tofu, bean curd, smoked tofu
   tempeh
-  soy milk | soya milk
+  soy milk | soya milk, alpro soy, silk soy milk
   textured vegetable protein | tvp, soy mince, soya mince, soy chunks
   soybean oil | soy oil, soya oil
   soy lecithin | lecithin, soya lecithin

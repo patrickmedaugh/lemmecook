@@ -2,7 +2,7 @@
 // that fails is never shown (CLAUDE.md rule 6). Pure.
 import type { FoodTag } from './ingredient-data.js';
 import { analyzeName, ancestorsOf, groupsOf, normalizeName } from './names.js';
-import { unlistedMentions } from './steps.js';
+import { dietMentions } from './steps.js';
 import { cleanName, singularizePhrase } from './text.js';
 import type { DietCheckResult, DietId, DietProfile, DietViolation, Recipe } from './types.js';
 
@@ -98,11 +98,13 @@ function matchesAvoid(name: string, avoid: string, tags: Set<FoodTag>): boolean 
   const candidates = new Set<string>([
     ...ancestorsOf(name).map((n) => singularWords(cleanName(n))),
     ...groupsOf(name),
+    // Every known food inside the name ("fish-sauce", "chicken and leek pie").
+    ...analyzeName(name).entries.flatMap((e) => ancestorsOf(e.name).map((n) => singularWords(cleanName(n)))),
   ]);
   if (candidates.has(avoidKey) || candidates.has(avoidRawKey)) return true;
   const family = TAG_WORDS[avoidRawKey] ?? TAG_WORDS[avoidKey];
   if (family && family.some((t) => tags.has(t))) return true;
-  const nameKey = singularWords(cleanName(name));
+  const nameKey = singularWords(cleanName(name).replace(/-/g, ' '));
   const canonKey = singularWords(cleanName(normalizeName(name)));
   return (
     containsPhrase(nameKey, avoidRawKey) ||
@@ -199,11 +201,11 @@ export function checkRecipe(recipe: Recipe, profile: DietProfile): DietCheckResu
   for (const ingredient of recipe.ingredients) {
     violations.push(...checkIngredient(ingredient.name, profile).violations);
   }
-  // Title, summary and steps: any food they name that isn't on the list (or
-  // the dish itself) is checked like an ingredient.
-  for (const mention of unlistedMentions(recipe, { includeTitle: true })) {
+  // Title, summary and steps: every food they name is checked on its own
+  // tags (QA S1/S2): "add the butter" is butter even if peanut butter is listed.
+  for (const mention of dietMentions(recipe)) {
     for (const diet of profile.diets) {
-      const hit = DIET_RULES[diet]?.find((tag) => mention.entry.tags.includes(tag));
+      const hit = DIET_RULES[diet]?.find((tag) => mention.entry.tags.includes(tag) && !mention.excused.has(tag));
       if (hit) {
         const note = mention.entry.notes[hit];
         violations.push({
@@ -214,7 +216,7 @@ export function checkRecipe(recipe: Recipe, profile: DietProfile): DietCheckResu
       }
     }
     for (const avoid of profile.avoid) {
-      if (avoid.trim() && matchesAvoid(mention.name, avoid, new Set(mention.entry.tags))) {
+      if (avoid.trim() && matchesAvoid(mention.entry.name, avoid, new Set(mention.entry.tags))) {
         violations.push({ ingredient: mention.phrase, rule: 'avoid', message: `skipped — "${avoid.trim()}" is on your never-use list` });
         break;
       }
@@ -236,7 +238,7 @@ function cleanText(s: string): string {
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-    .replace(/[^a-z0-9' -]+/g, ' ')
+    .replace(/[^a-z0-9' ]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

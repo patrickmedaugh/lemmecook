@@ -345,6 +345,154 @@
       "missing": [
         "baguette"
       ]
+    },
+    {
+      "title": "Green Onion Pancakes",
+      "summary": "Green Onion Pancakes, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 3,
+      "ingredients": [
+        {
+          "name": "flour",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "3/4 cup",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "4",
+          "optional": false
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": "2 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Whisk the flour, eggs and milk until smooth.",
+        "Stir in the sliced green onions.",
+        "Fry spoonfuls in the vegetable oil until golden on both sides.",
+        "Serve with soy sauce for dipping."
+      ],
+      "tags": [
+        "snack",
+        "quick"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Garlic Tomato Spaghetti",
+      "summary": "Garlic Tomato Spaghetti, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "spaghetti",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "tomatoes",
+          "quantity": "4",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "3 cloves",
+          "optional": false
+        },
+        {
+          "name": "olive oil",
+          "quantity": "3 tbsp",
+          "optional": false
+        },
+        {
+          "name": "basil",
+          "quantity": "a handful",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Boil the spaghetti in salted water.",
+        "Gently fry the garlic in the olive oil.",
+        "Add the chopped tomatoes and simmer 10 minutes.",
+        "Toss with the spaghetti and torn basil."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": [
+        "basil"
+      ]
+    },
+    {
+      "title": "Tomato Egg Drop Soup",
+      "summary": "Tomato Egg Drop Soup, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 3,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "tomatoes",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "1 clove",
+          "optional": false
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": "1 litre",
+          "optional": false
+        },
+        {
+          "name": "cornstarch",
+          "quantity": "1 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Simmer the tomatoes and garlic in the vegetable stock for 10 minutes.",
+        "Stir in the cornstarch mixed with a little water.",
+        "Slowly pour in the beaten eggs while stirring.",
+        "Top with the green onions."
+      ],
+      "tags": [
+        "comfort"
+      ],
+      "missing": [
+        "vegetable stock",
+        "cornstarch"
+      ]
     }
   ]
 }

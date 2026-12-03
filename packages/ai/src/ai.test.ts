@@ -304,6 +304,16 @@ describe('fake-AI fixtures fit the e2e list', () => {
     expect(res.recipes.map((r) => r.recipe.title)).not.toContain('Caesar-Style Pasta Salad');
   });
 
+  it('fake-2 ("More ideas"): 6+ for a vegetarian without chicken on the list', async () => {
+    const res = await writeRecipes(createFixtureTransport([fixture('recipes/fake-2.json')]), {
+      ingredients: list.filter((i) => i !== 'chicken'),
+      staples,
+      diet: { diets: ['vegetarian'], avoid: [] },
+      exclude: [],
+    });
+    expect(res.recipes.length).toBeGreaterThanOrEqual(6);
+  });
+
   it('fake-2 ("More ideas") shares no recipe with fake-1', async () => {
     const one = await writeRecipes(createFixtureTransport([fixture('recipes/fake-1.json')]), { ingredients: list, staples, diet: { diets: [], avoid: [] }, exclude: [] });
     const ids = one.recipes.map((r) => r.recipe.id);

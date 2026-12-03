@@ -473,21 +473,45 @@ describe('checkRecipe', () => {
     });
 
     it.each([
-      ['vegetarian', ['rice', 'onions', 'vegetable stock'], ['Add the rice and the stock and simmer.'], 'Onion rice'],
-      ['vegan', ['pasta', 'coconut milk', 'garlic'], ['Pour in the milk and simmer.'], 'Creamy pasta'],
-      ['gluten-free', ['gluten-free pasta', 'tomatoes'], ['Boil the pasta in salted water.', 'Reserve some pasta water.'], 'Tomato pasta'],
-      ['gluten-free', ['rice noodles', 'green onions'], ['Soak the noodles.'], 'Noodle bowl'],
-      ['gluten-free', ['gluten-free flour', 'eggs', 'milk', 'sugar'], ['Whisk the flour, eggs and milk.', 'Bake the cake for 30 minutes.'], 'Gluten-free sponge cake'],
+      ['vegetarian', ['rice', 'onions', 'vegetable stock'], ['Add the rice and the vegetable stock and simmer.'], 'Onion rice'],
+      ['vegan', ['pasta', 'coconut milk', 'garlic'], ['Pour in the coconut milk and simmer.'], 'Creamy garlic noodles'],
+      ['gluten-free', ['gluten-free pasta', 'tomatoes'], ['Boil the gluten-free pasta in salted water.'], 'Tomato gluten-free pasta'],
+      ['gluten-free', ['rice noodles', 'green onions'], ['Soak the rice noodles.'], 'Rice noodle bowl'],
+      ['gluten-free', ['gluten-free flour', 'eggs', 'milk', 'sugar'], ['Whisk the gluten-free flour, eggs and milk into a batter.', 'Bake the cake for 30 minutes.'], 'Gluten-free sponge cake'],
       ['vegan', ['margarine', 'sugar', 'flour'], ['Cream the margarine and sugar.', 'Fold in the flour.'], 'Shortbread'],
       ['vegan', ['sesame seeds', 'rice'], ['Toast the sesame seeds in a dry pan.'], 'Sesame rice'],
-      ['vegetarian', ['onions', 'water'], ['Simmer in a large stock pot.'], 'Onion soup'],
       ['egg-free', ['bell peppers', 'onions'], ['Soften the onion and pepper.'], 'Pepper stew'],
-      ['dairy-free', ['cheddar', 'rice'], ['Stir in the cheese.'], 'Cheesy rice'],
-      ['vegetarian', ['eggs', 'cheddar'], ['Whisk the egg yolks.', 'Grate the cheese with a cheese grater.'], 'Omelette'],
-    ] as [DietId, string[], string[], string][])('%s: steps that refer to listed items are fine (%#)', (diet, ingredients, steps, title) => {
-      const r = checkRecipe(withSteps(ingredients, steps, title), only(diet));
-      if (diet === 'dairy-free') expect(r.ok).toBe(false); // cheddar itself is dairy: the list fails, not the step
-      else expect(r.violations).toEqual([]);
+      ['vegetarian', ['eggs', 'cheddar'], ['Whisk the egg yolks.', 'Grate the cheddar.'], 'Omelette'],
+    ] as [DietId, string[], string[], string][])('%s: steps naming listed items exactly are fine (%#)', (diet, ingredients, steps, title) => {
+      expect(checkRecipe(withSteps(ingredients, steps, title), only(diet)).violations).toEqual([]);
+    });
+
+    // QA round 3 (S1/S2): a bare or different name is checked on its own, even
+    // if a safe item with a similar name is listed. Safe direction on purpose;
+    // the recipe prompt asks the AI to use exact listed names.
+    it.each([
+      ['vegetarian', ['rice', 'vegetable stock'], 'Add the stock.'],
+      ['vegetarian', ['rice', 'vegetable stock'], 'Add the broth.'],
+      ['vegetarian', ['rice', 'vegetable stock'], 'Crumble in an oxo cube.'],
+      ['vegetarian', ['rice'], 'Stir in a stock pot.'],
+      ['dairy-free', ['rice', 'coconut milk'], 'Add the milk.'],
+      ['dairy-free', ['rice', 'coconut milk'], 'Add whole milk.'],
+      ['dairy-free', ['rice', 'oat milk'], "Add a splash of cow's milk."],
+      ['dairy-free', ['bread', 'peanut butter'], 'Add the butter.'],
+      ['dairy-free', ['bread', 'peanut butter'], 'Spread with salted butter.'],
+      ['vegetarian', ['vegan sausages'], 'Fry the pork sausages.'],
+      ['gluten-free', ['rice flour', 'eggs'], 'Add plain flour.'],
+      ['gluten-free', ['corn tortillas'], 'Warm the flour tortillas.'],
+      ['gluten-free', ['gluten-free soy sauce', 'rice'], 'Add a dash of Kikkoman.'],
+      ['egg-free', ['vegan mayonnaise', 'potatoes'], "Stir in Hellmann's."],
+      ['soy-free', ['white chocolate'], 'Melt the dark chocolate.'],
+      ['vegetarian', ['cheese', 'pasta'], 'Grate over parmesan.'],
+      ['vegetarian', ['cheese', 'pasta'], 'Add pecorino romano.'],
+      ['vegetarian', ['blue cheese', 'pasta'], 'Crumble in gorgonzola.'],
+      ['gluten-free', ['gluten-free pasta'], 'Boil the pasta.'],
+      ['vegan', ['vegan cheese', 'pasta'], 'Sprinkle with cheese.'],
+    ] as [DietId, string[], string][])('%s: listed %j, step "%s" fails', (diet, ingredients, step) => {
+      expect(checkRecipe(withSteps(ingredients, ['Cook.', step], 'Quick dish'), only(diet)).ok).toBe(false);
     });
 
     it('a dish named in the title is the dish; an ingredient named in the title is still checked', () => {
@@ -495,11 +519,18 @@ describe('checkRecipe', () => {
     });
 
     it.each([
-      [['gluten-free pasta', 'tomatoes'], 'Creamy tomato pasta', 'gluten-free'],
-      [['gluten-free tamari', 'rice', 'eggs'], 'Soy sauce eggs on rice', 'gluten-free'],
-      [['vegan cheese', 'pasta'], 'Mac and cheese', 'vegan'],
-    ] as [string[], string, DietId][])('title words that refer to listed items are fine: %j / %s', (ingredients, title, diet) => {
+      [['gluten-free pasta', 'tomatoes'], 'Creamy tomato gluten-free pasta', 'gluten-free'],
+      [['gluten-free tamari', 'rice', 'eggs'], 'Gluten-free tamari eggs on rice', 'gluten-free'],
+      [['vegan cheese', 'pasta'], 'Pasta with vegan cheese', 'vegan'],
+    ] as [string[], string, DietId][])('titles that use the listed names are fine: %j / %s', (ingredients, title, diet) => {
       expect(checkRecipe(withSteps(ingredients, ['Cook.'], title), only(diet)).violations).toEqual([]);
+    });
+
+    it.each([
+      [['gluten-free pasta', 'tomatoes'], 'Creamy tomato pasta', 'gluten-free'],
+      [['vegan cheese', 'pasta'], 'Mac and cheese', 'vegan'],
+    ] as [string[], string, DietId][])('titles with a bare unsafe word are hidden (safe direction): %j / %s', (ingredients, title, diet) => {
+      expect(checkRecipe(withSteps(ingredients, ['Cook.'], title), only(diet)).ok).toBe(false);
     });
 
     it('conservative: an unlisted meat word in the title fails ("Tofu chicken rice")', () => {
@@ -508,6 +539,89 @@ describe('checkRecipe', () => {
 
     it('"butter" in the steps never hides behind "butter beans"', () => {
       expect(checkRecipe(withSteps(['butter beans', 'garlic'], ['Fry the garlic in butter.'], 'Garlicky beans'), only('vegan')).ok).toBe(false);
+    });
+  });
+
+  describe('QA round 3 repros', () => {
+    const R = (ingredients: string[], steps: string[], title = 'Quick dish'): Recipe => ({ ...recipe(ingredients, title), steps });
+
+    it.each([
+      // S3: a dish named in the title doesn't excuse itself
+      ['vegetarian', ['bread rolls', 'passata'], ['Warm the meatballs in the sauce.', 'Fill the rolls.'], 'Meatball subs'],
+      ['nut-free', ['pasta'], ['Stir in 3 tbsp jarred pesto.'], 'Pesto pasta'],
+      ['vegetarian', ['pasta'], ['Stir in pesto.'], 'Pesto pasta'],
+      ['egg-free', ['potatoes'], ['Serve with aioli.'], 'Fries with aioli'],
+      ['egg-free', ['potatoes'], ['Stir in mayonnaise.'], 'Potato salad with mayonnaise'],
+      ['dairy-free', ['strawberries'], ['Top with ice cream.'], 'Strawberries and ice cream'],
+      ['egg-free', ['maple syrup'], ['Toast the brioche.'], 'Brioche French toast'],
+      ['peanut-free', ['tofu'], ['Serve with satay sauce.'], 'Tofu with satay sauce'],
+      ['vegetarian', ['potatoes'], ['Pour over the gravy.'], 'Mash and gravy'],
+      ['egg-free', ['apples'], ['Serve with custard.'], 'Apple crumble with custard'],
+      ['gluten-free', ['chickpeas'], ['Serve with naan.'], 'Chickpea curry with naan'],
+      ['vegetarian', ['rice'], ['Simmer in stock.'], 'Rice cooked in stock'],
+      // S4: tool/verb handling never erases a food
+      ['dairy-free', ['strawberries', 'sugar'], ['Whip the cream until soft peaks form.'], 'Quick dish'],
+      ['dairy-free', ['pasta'], ['Stir in cream until glossy.'], 'Quick dish'],
+      ['gluten-free', ['eggs'], ['Serve the eggs on toast for breakfast.'], 'Quick dish'],
+      ['gluten-free', ['avocado'], ['Spread avocado on toast until covered.'], 'Quick dish'],
+      ['gluten-free', ['passata'], ['Layer the pasta sheets with sauce.'], 'Quick dish'],
+      ['gluten-free', ['cheddar'], ['Top the bread slices with cheddar.'], 'Quick dish'],
+      ['dairy-free', ['bread'], ['Lay the cheese slices on top.'], 'Quick dish'],
+      ['vegan', ['oats'], ['Warm the milk in a pan.'], 'Quick dish'],
+      ['vegetarian', ['rice'], ['Stir in a stock pot.'], 'Quick dish'],
+      // S5: hyphens and joined words
+      ['peanut-free', ['bread'], ['Spread peanut-butter.'], 'Quick dish'],
+      ['vegetarian', ['rice'], ['Splash in fish-sauce.'], 'Quick dish'],
+      ['vegetarian', ['rice'], ['Splash in fish‑sauce.'], 'Quick dish'],
+      ['vegetarian', ['rice'], ['Splash in fishsauce.'], 'Quick dish'],
+      ['soy-free', ['rice'], ['Add soy-sauce.'], 'Quick dish'],
+      ['gluten-free', ['rice', 'eggs'], ['Add soy-sauce.'], 'Quick dish'],
+      ['nut-free', ['rice'], ['Top with pine-nuts.'], 'Quick dish'],
+      ['shellfish-free', ['rice'], ['Add shrimp-paste.'], 'Quick dish'],
+      ['vegetarian', ['rice'], ['Add chicken-stock.'], 'Quick dish'],
+      ['shellfish-free', ['rice'], ['Add oyster-sauce.'], 'Quick dish'],
+      ['vegetarian', ['rice'], ['Add Parmigiano-Reggiano.'], 'Quick dish'],
+      // B7: gluten carriers
+      ['gluten-free', ['tomatoes', 'onion'], ['Simmer.', 'Thicken with a roux.'], 'Quick dish'],
+      ['gluten-free', ['rice', 'eggs'], ['Coat in panko.'], 'Quick dish'],
+      ['gluten-free', ['rice', 'eggs'], ['Serve with couscous.'], 'Quick dish'],
+      ['gluten-free', ['broccoli'], ['Dip in tempura batter and fry.'], 'Quick dish'],
+      ['gluten-free', ['onions'], ['Dip in batter and fry.'], 'Onion rings'],
+      ['gluten-free', ['tofu'], ['Toss with seitan.'], 'Quick dish'],
+      ['gluten-free', ['tomatoes'], ['Stir in bulgur.'], 'Quick dish'],
+      ['gluten-free', ['apples'], ['Top with crumble.'], 'Quick dish'],
+      // S6: brands
+      ['vegetarian', ['rice'], ['Add a dash of Red Boat.'], 'Quick dish'],
+      ['vegetarian', ['rice'], ['Add Lea & Perrins.'], 'Quick dish'],
+      ['vegetarian', ['rice'], ['Crumble in a Knorr stock cube.'], 'Quick dish'],
+      ['vegetarian', ['potatoes'], ['Make up the Bisto.'], 'Quick dish'],
+      ['egg-free', ['potatoes'], ['Stir in Best Foods.'], 'Quick dish'],
+      ['nut-free', ['bread'], ['Spread with Nutella.'], 'Quick dish'],
+      ['gluten-free', ['bread'], ['Spread with Marmite.'], 'Quick dish'],
+      ['peanut-free', ['oats'], ["Top with chopped Reese's."], 'Quick dish'],
+    ] as [DietId, string[], string[], string][])('%s: %j / %j / %s is hidden', (diet, ingredients, steps, title) => {
+      expect(checkRecipe(R(ingredients, steps, title), only(diet)).ok).toBe(false);
+    });
+
+    it.each([
+      ['gluten-free', ['gluten-free flour', 'eggs', 'milk'], ['Whisk into a batter.', 'Cook the pancakes.'], 'Gluten-free pancakes'],
+      ['vegan', ['oats', 'bananas', 'oat milk'], ['Mash the bananas with the oats and oat milk.', 'Bake the cookies.'], 'Vegan banana cookies'],
+      ['vegetarian', ['rice', 'onion'], ['Fry the onion.', 'Season with nutmeg.'], 'Quick dish'],
+      ['nut-free', ['rice', 'onion'], ['Season with nutmeg.'], 'Quick dish'],
+      ['vegan', ['sesame seeds', 'rice'], ['Toast the sesame seeds.'], 'Sesame rice'],
+    ] as [DietId, string[], string[], string][])('%s: %j / %j / %s is shown', (diet, ingredients, steps, title) => {
+      expect(checkRecipe(R(ingredients, steps, title), only(diet)).violations).toEqual([]);
+    });
+
+    it('never-use check handles hyphens too', () => {
+      expect(checkRecipe(R(['rice'], ['Add fish-sauce.']), { diets: [], avoid: ['fish sauce'] }).ok).toBe(false);
+      expect(checkIngredient('fish-sauce', { diets: [], avoid: ['fish sauce'] }).ok).toBe(false);
+    });
+
+    it('hyphenated ingredient names are read as their words', () => {
+      expect(checkIngredient('peanut-butter', only('peanut-free')).violations[0]?.rule).toBe('peanut-free');
+      expect(checkIngredient('chicken-stock', only('vegetarian')).violations[0]?.message).toMatch(/chicken stock is made from chicken/);
+      expect(checkIngredient('free-range eggs', only('vegetarian')).ok).toBe(true);
     });
   });
 
