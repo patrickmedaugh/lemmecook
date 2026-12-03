@@ -177,3 +177,31 @@ test('photo items join the editable list, unsure ones marked "check this" (S-00-
   expect(s2.ingredients.some((i) => i.source === 'cloud')).toBe(true);
   expect(s2.ingredients.some((i) => i.source === 'on-device')).toBe(true);
 });
+
+test('reader picker text fits on screen (QA B3): every option readable, details wrap below', async ({ page }) => {
+  await signIn(page);
+  await goTo(page, 'Bake-off');
+  const select = page.getByLabel('On-device reader');
+  await expect(select).toBeVisible();
+  const values = await select.locator('option').evaluateAll((opts) => opts.map((o) => (o as HTMLOptionElement).value));
+  expect(values.length).toBeGreaterThan(0);
+  for (const value of values) {
+    await select.selectOption(value);
+    // A native <select> never reports overflow via scrollWidth, so measure the shown text in its own font.
+    const fit = await select.evaluate((el) => {
+      const s = el as HTMLSelectElement;
+      const cs = getComputedStyle(s);
+      const ctx = document.createElement('canvas').getContext('2d')!;
+      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const text = s.selectedOptions[0]!.text;
+      const room = s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 24; // 24 px: dropdown arrow
+      return { text, width: ctx.measureText(text).width, room };
+    });
+    expect(fit.width, `"${fit.text}" is cut off`).toBeLessThanOrEqual(fit.room);
+  }
+  await select.selectOption(values[0]!);
+  const note = page.getByTestId('model-note');
+  await expect(note).toContainText('needs WebGPU');
+  const overflow = await note.evaluate((el) => el.scrollWidth - el.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

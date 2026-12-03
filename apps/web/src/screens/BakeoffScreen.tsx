@@ -20,6 +20,14 @@ interface Props {
 
 const MODEL_IDS = Object.keys(ON_DEVICE_MODELS) as OnDeviceModelId[];
 
+/** "LFM2.5-VL 1.6B (default, needs WebGPU)" -> "LFM2.5-VL 1.6B": short enough for a phone-width picker. */
+const shortName = (label: string) => label.replace(/\s*\(.*\)\s*$/, '');
+/** The bracketed part, shown under the picker where it can wrap: "Default, needs WebGPU". */
+function modelDetail(label: string): string {
+  const inner = /\(([^)]*)\)\s*$/.exec(label)?.[1]?.trim();
+  return inner ? inner.charAt(0).toUpperCase() + inner.slice(1) : '';
+}
+
 export function BakeoffScreen({ bakeoff, photoUrl, photoError, dispatch, onPhoto, onRetryOnDevice, onCompare, onAddToList }: Props) {
   const [missed, setMissed] = useState('');
   const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle');
@@ -106,10 +114,15 @@ export function BakeoffScreen({ bakeoff, photoUrl, photoError, dispatch, onPhoto
         >
           {MODEL_IDS.map((id) => (
             <option key={id} value={id}>
-              {ON_DEVICE_MODELS[id].label} · about {formatMb(ON_DEVICE_MODELS[id].approxDownloadMb)}
+              {shortName(ON_DEVICE_MODELS[id].label)} · {formatMb(ON_DEVICE_MODELS[id].approxDownloadMb)}
             </option>
           ))}
         </select>
+        {modelDetail(ON_DEVICE_MODELS[bakeoff.modelId].label) ? (
+          <p className="muted" data-testid="model-note" style={{ marginTop: 8 }}>
+            {modelDetail(ON_DEVICE_MODELS[bakeoff.modelId].label)}
+          </p>
+        ) : null}
         {choice.fellBack ? (
           <p className="muted" data-testid="fallback-note" style={{ marginTop: 8 }}>
             This browser can’t use WebGPU (the phone’s fast graphics feature), so the smaller {model.label} reader is

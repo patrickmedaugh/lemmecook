@@ -1,22 +1,13 @@
 import { useState, type FormEvent } from 'react';
-import { DIET_IDS, type DietId, type DietProfile } from '@lemmecook/core';
+import { DIET_IDS, DIET_LABELS, type DietId, type DietProfile } from '@lemmecook/core';
 import { AllergyNote } from '../components/AllergyNote';
 import { CloseIcon } from '../components/Icons';
 import type { Action } from '../state/actions';
 
-/** Display labels only; what each diet means lives in packages/core's rule tables. */
-export const DIET_LABELS: Record<DietId, string> = {
-  vegetarian: 'Vegetarian',
-  vegan: 'Vegan',
-  pescatarian: 'Pescatarian',
-  'gluten-free': 'Gluten-free',
-  'dairy-free': 'Dairy-free',
-  'nut-free': 'Nut-free (tree nuts)',
-  'peanut-free': 'Peanut-free',
-  'egg-free': 'Egg-free',
-  'shellfish-free': 'Shellfish-free',
-  'soy-free': 'Soy-free',
-};
+/** Extra plain-language hints next to core's diet names. */
+const DIET_HINTS: Partial<Record<DietId, string>> = { 'nut-free': 'tree nuts' };
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 export function DietScreen({ diet, dispatch }: { diet: DietProfile; dispatch: (a: Action) => void }) {
   const [avoid, setAvoid] = useState('');
@@ -44,7 +35,8 @@ export function DietScreen({ diet, dispatch }: { diet: DietProfile; dispatch: (a
                 checked={diet.diets.includes(id)}
                 onChange={() => dispatch({ type: 'toggleDiet', diet: id })}
               />
-              {DIET_LABELS[id]}
+              {capitalize(DIET_LABELS[id])}
+              {DIET_HINTS[id] ? ` (${DIET_HINTS[id]})` : ''}
             </label>
           ))}
         </fieldset>
