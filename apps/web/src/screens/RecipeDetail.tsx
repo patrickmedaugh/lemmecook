@@ -39,7 +39,9 @@ function useWakeLock() {
 export function RecipeDetail({ ranked, keptStaples, onBack }: Props) {
   useWakeLock();
   const { recipe, missing, uses } = ranked;
-  // "Yours" = core's `uses` list plus staples you kept; compared by core's canonical names.
+  // Core's matchRecipes lists every non-optional ingredient you don't have in
+  // `missing`, so anything else is covered by your list or a kept staple.
+  // Optional extras are ticked only if they're plainly on your list.
   const have = new Set([...uses, ...keptStaples].map(normalizeName));
   const needed = new Set(missing.map(normalizeName));
 
@@ -62,7 +64,7 @@ export function RecipeDetail({ ranked, keptStaples, onBack }: Props) {
         <ul className="detail-ingredients">
           {recipe.ingredients.map((ing, i) => {
             const key = normalizeName(ing.name);
-            const isHave = have.has(key) && !needed.has(key);
+            const isHave = !needed.has(key) && (!ing.optional || have.has(key));
             return (
               <li key={`${ing.name}-${i}`} className={isHave ? 'have' : 'need'} data-have={isHave}>
                 <span className="mark" aria-hidden="true">

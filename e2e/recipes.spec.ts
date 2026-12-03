@@ -77,6 +77,24 @@ test('cards show time, difficulty, servings and "uses your"; detail has ticked i
   await expect(page.locator('[data-screen="recipes"]')).toBeVisible();
 });
 
+test('"Make it now" recipes show every ingredient as yours (AC2, UI side; matching itself is core match.test.ts)', async ({
+  page,
+}) => {
+  await page.getByRole('button', { name: 'Find recipes' }).click();
+  await expect(page.locator('.recipe-card').first()).toBeVisible();
+  const makeNow = (await viewState(page)).recipes.items.filter((r) => r.group === 'make-now');
+  expect(makeNow.length).toBeGreaterThan(0);
+  for (const r of makeNow) {
+    expect(r.missing).toEqual([]);
+    await page.locator(`[data-recipe-id="${r.id}"]`).click();
+    const rows = page.locator('.detail-ingredients li');
+    expect(await rows.count()).toBeGreaterThan(0);
+    const needed = page.locator('.detail-ingredients li[data-have="false"]', { hasNotText: '(optional)' });
+    await expect(needed).toHaveCount(0);
+    await page.getByRole('button', { name: 'All recipes' }).click();
+  }
+});
+
 test('More ideas sends the shown recipes as "exclude" and shows different ones (AC4)', async ({ page }) => {
   const bodies = recipeBodies(page);
   await page.getByRole('button', { name: 'Find recipes' }).click();
