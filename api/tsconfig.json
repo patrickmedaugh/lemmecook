@@ -1,0 +1,11 @@
+{
+  "//": "Vercel Node functions. Files under _lib/ are not routes. Relative imports need .js extensions (NodeNext ESM).",
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2023"],
+    "types": ["node"]
+  },
+  "include": ["*.ts", "_lib/**/*.ts"]
+}
