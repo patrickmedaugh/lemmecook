@@ -1,0 +1,7 @@
+fixtures/vision/
+e2e/
+docs/
+prompts/
+playwright-report/
+test-results/
+**/*.test.ts
