@@ -13,3 +13,7 @@ Format: `YYYY-MM-DD — decision — why — alternatives considered — who`
 - 2026-12-02 — Passcode + per-visitor rate limit + daily cap on cloud AI calls — keeps a public link from using up the free Gemini quota — no protection, full accounts — kickoff
 - 2026-12-02 — Settings and favorites stored on the device (no accounts) to start — fastest, most private — accounts in Sprint 0 — kickoff
 - 2026-12-02 — Team process copied from Overclock, Sweet AI and Tonnetz (proposal → approval → build → QA → demo → review), including: only owner comments without the Claude Code footer count, and the TESTING.md rules that keep runs fast — proven on three projects — kickoff
+- 2026-12-03 — Sprint 0 approved by the owner (PR #1 comment, 04:51 UTC) — — — owner
+- 2026-12-03 — On-device pass mark raised to **found ≥ 85%** (proposal Q1, option B); wrong ≤ 15%, < 20 s, ≤ 1.5 GB download unchanged — owner's answer "85% threshold" — 75% (recommended), 60% — owner
+- 2026-12-03 — Recipes written by the Gemini free tier from the typed ingredient list only, no photos (proposal Q2, option A) — owner's answer "just do the Gemini free tier". Read as the answer to Q2; the photo bake-off still runs with the 85% mark since Q1 was answered too. Owner can change this at the demo (e.g. skip on-device entirely) — on-device recipe writing — owner
+- 2026-12-03 — Look and feel: warm and friendly — cream background, food-photo style cards, rounded corners (proposal Q3, option A) — owner's answer — clean/minimal, bold/playful — owner
