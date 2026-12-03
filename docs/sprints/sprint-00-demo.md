@@ -1,15 +1,8 @@
 # Sprint 0 demo — Photo bake-off, then recipes
 
-> **Blocked on you: there is no link to try yet.** Vercel (the host) isn't connected to the lemmecook repo, so no version of the app has been published on any commit. Everything else is ready. About 5 minutes, free, no credit card anywhere:
-> 1. **Free Gemini key:** go to https://aistudio.google.com → sign in with a Google account → **Get API key → Create API key**. Copy it. Don't paste it anywhere in GitHub. Don't turn on billing.
-> 2. **Vercel:** in Vercel's GitHub app settings, add the **lemmecook** repo (same as you did for Tonnetz). Then **Add New… → Project → lemmecook → Import → Deploy**.
-> 3. In the Vercel project: **Settings → Environment Variables**, add `GEMINI_API_KEY` = the key from step 1, and `APP_PASSCODE` = any word you'll type to use the app. Tick all environments → Save.
-> 4. **Settings → Deployment Protection → Vercel Authentication off**, so the link opens on your phone without a Vercel login.
-> 5. Comment **"setup done"** on this PR.
->
-> After that, Vercel posts a preview link on this PR. If it doesn't appear within a few minutes: in Vercel open the project → **Deployments** → on the latest `sprint-00` one, **⋯ → Redeploy**. The team's next run checks that the link works, then waits for your review.
+**▶ Try it:** https://lemmecook-git-sprint-00-patrickmedaughs-projects.vercel.app (best on your phone, in front of your fridge) · Passcode: the word you set as `APP_PASSCODE` in Vercel
 
-**▶ Try it:** link appears on this PR after the setup above (best on your phone, in front of your fridge) · Passcode: the word you set as `APP_PASSCODE` in Vercel
+> Thanks for the setup. Vercel built this sprint and reports it **Ready**. Heads-up: the team's computer isn't allowed to open vercel.app pages (network rule), so we couldn't open the link ourselves. If it doesn't open, or asks for a Vercel login, or the passcode is refused, just say so in a comment and the team will fix it.
 
 ## What's new
 - **Passcode, asked once.** The phone remembers it. Without it, nobody can use the AI (keeps the free quota yours).
