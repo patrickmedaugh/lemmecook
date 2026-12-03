@@ -248,3 +248,28 @@ Same at phone 390×844 and desktop 1280×800; no page errors (`sprint-00-qa/phon
 | S-00-5 | 5 Typed list only, never photos | **PASS** | |
 
 **Total: 20 PASS, 0 FAIL, 2 BLOCKED.** No story is carried over for a failure. The blocked bake-off items are not failures; they are finished on your phone at the demo. **Passed QA:** S-00-1, S-00-3, S-00-4, S-00-5 (S-00-4 with gap B8 noted). S-00-2's on-phone parts passed; its automatic scoring and pass mark wait for the demo.
+
+---
+
+## After round 3: B8 re-check (commit `e8072fc`)
+
+- **B8: fixed for the reported names.** furikake and boquerones are now hidden for vegetarian, and dukkah for nut-free. My other `r3.mjs` cases still behave the same. Unit tests: **2479 / 2479** pass locally. CI on `e8072fc` was still running when this note was written.
+- **New names I tried (16, used only in a step, rice as the only ingredient): 7 are still shown:**
+
+| Diet | Step | What the food is |
+|---|---|---|
+| vegetarian | "Top with **ikura**" | salmon roe |
+| vegetarian | "Crumble over some **chicharrón**" | pork |
+| vegetarian | "Season with **trassi**" | shrimp paste |
+| vegetarian | "Stir in **bagoong**" | shrimp paste |
+| shellfish-free | "Stir in **bagoong**" | shrimp paste |
+| peanut-free | "Dress with **gado-gado sauce**" | peanut sauce |
+| egg-free | "Fold in **zabaglione**" | egg yolks |
+| soy-free | "Add **doubanjiang**" | fermented bean paste |
+
+  (Bagoong counts once: it got through two diets.) Correctly hidden: colatura, garum, romesco, croutons, belacan, labneh. Gremolata shown for nut-free is correct. Injera for gluten-free is debatable; it is sometimes made with wheat.
+- **Does S-00-4 #3 stand as PASS on a strict reading? No.** Adding names one by one closes the cases we test, not the gap itself. About half of a fresh handful of world foods still get through, and three of them hit allergies: peanut, shellfish, egg. **Strict verdict: FAIL → S-00-4 "not done — carried over"**, unless the owner accepts the risk below.
+- **What's still not covered, in plain words:** a food named **only in the steps** is checked **only if our tables know that name**. If Gemini leaves a food off the ingredient list (the prompt forbids it) **and** calls it something our tables don't know, the recipe can still be shown. Unknown names **in the ingredient list** are always hidden. So the risk sits in a double AI mistake, but it is real and can't be closed by adding names alone.
+- **Ways to close it (for the developers or architect):**
+  - For allergy and diet users, hide a recipe whose steps name a likely food that is neither on its ingredient list nor known to us. That needs a list of ordinary cooking words (stir, pan, golden…) so normal steps aren't over-blocked.
+  - Or ask Gemini to re-list every food the steps use, then check that list.
