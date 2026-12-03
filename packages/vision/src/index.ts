@@ -23,5 +23,4 @@ export {
   type CacheStorageLike,
 } from './reader';
 export { createFakeOnDeviceReader, FAKE_ON_DEVICE_ITEMS, type FakeOnDeviceReaderOptions } from './fake';
-export { ModelLibraryMissingError } from './transformers-loader';
 export type { ReadMessage, WorkerReply, WorkerLike } from './protocol';

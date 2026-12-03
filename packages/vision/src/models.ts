@@ -1,6 +1,7 @@
-// On-device model shortlist (tech plan, Sprint 0). Sizes, licences and the
-// exact Transformers.js call shapes are UNVERIFIED: huggingface.co is blocked
-// from the team session. The bake-off measures the real numbers.
+// On-device model shortlist (tech plan, Sprint 0). Sizes and licences are
+// UNVERIFIED: huggingface.co is blocked from the team session; the bake-off
+// measures the real numbers. The Transformers.js call shapes (model class,
+// processor argument order) were checked against the installed 4.3.2 types.
 
 export type Device = 'webgpu' | 'wasm';
 

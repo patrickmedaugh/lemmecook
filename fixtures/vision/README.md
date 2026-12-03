@@ -22,4 +22,4 @@ node packages/vision/scripts/bakeoff.ts --run on-device --model lfm2.5-vl-450m -
 node packages/vision/scripts/bakeoff.ts --run cloud --live --write           # LIVE Gemini calls, at most once per sprint
 node packages/vision/scripts/bakeoff.ts --predictions run.json --write       # score a saved run
 ```
-`--write` adds a row to `docs/VISION_EVAL.md`. The on-device run uses headless Chromium with the same worker and model files as the phone; it needs `@huggingface/transformers` installed and huggingface.co reachable (both blocked in the team session). Speeds measured here are the harness machine's, not a phone's — the owner's phone speeds come from the Bake-off screen.
+`--write` adds a row to `docs/VISION_EVAL.md`. The on-device run uses headless Chromium with the same worker and model files as the phone; it needs huggingface.co reachable (blocked in the team session; the library itself is installed). Speeds measured here are the harness machine's, not a phone's — the owner's phone speeds come from the Bake-off screen.

@@ -16,7 +16,7 @@ import {
   type WorkerReply,
 } from './index';
 import { DownloadTracker, describeFoods, type TransformersLike } from './vlm';
-import { loadTransformers, ModelLibraryMissingError } from './transformers-loader';
+import { chooseOrtWasm, isSafariBelow26 } from './transformers-loader';
 
 const photo = (): ResizedPhoto => ({ bytes: new Uint8Array([0xff, 0xd8, 1, 2, 3]), mimeType: 'image/jpeg', width: 800, height: 600 });
 
@@ -138,8 +138,8 @@ describe('createOnDeviceReader', () => {
     const reader = createOnDeviceReader({ model: 'smolvlm-500m', createWorker: () => fw.worker, detectWebGpu: async () => true });
     const pending = reader.read(photo());
     await flush();
-    fw.reply({ type: 'error', id: fw.sent[0]!.message.id, message: 'The on-device model library is not installed in this build yet.' });
-    await expect(pending).rejects.toThrow(/not installed/);
+    fw.reply({ type: 'error', id: fw.sent[0]!.message.id, message: 'Failed to fetch' });
+    await expect(pending).rejects.toThrow(/Failed to fetch/);
   });
 
   it('a crashed worker rejects pending reads', async () => {
@@ -292,8 +292,26 @@ describe('model runner (fake Transformers.js)', () => {
   });
 });
 
-describe('transformers loader (dependency blocked)', () => {
-  it('fails with a plain message while @huggingface/transformers is not installed', async () => {
-    await expect(loadTransformers()).rejects.toBeInstanceOf(ModelLibraryMissingError);
+describe('ONNX Runtime wasm choice (served from our build)', () => {
+  const safari18 =
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
+  const safari26 = safari18.replace('Version/18.5', 'Version/26.1');
+  const chromeIos = safari18.replace('Version/18.5', 'CriOS/140.0.0.0');
+  const chromeAndroid =
+    'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36';
+
+  it('spots Safari older than 26 like Transformers.js does', () => {
+    expect(isSafariBelow26(safari18, 'Apple Computer, Inc.')).toBe(true);
+    expect(isSafariBelow26(safari26, 'Apple Computer, Inc.')).toBe(false);
+    expect(isSafariBelow26(chromeIos, 'Apple Computer, Inc.')).toBe(false);
+    expect(isSafariBelow26(chromeAndroid, 'Google Inc.')).toBe(false);
+    expect(isSafariBelow26('', '')).toBe(false);
+  });
+
+  it('uses the plain build only on old Safari without WebGPU', () => {
+    expect(chooseOrtWasm({ userAgent: safari18, vendor: 'Apple Computer, Inc.', hasWebGpu: false })).toBe('plain');
+    expect(chooseOrtWasm({ userAgent: safari18, vendor: 'Apple Computer, Inc.', hasWebGpu: true })).toBe('asyncify');
+    expect(chooseOrtWasm({ userAgent: safari26, vendor: 'Apple Computer, Inc.', hasWebGpu: false })).toBe('asyncify');
+    expect(chooseOrtWasm({ userAgent: chromeAndroid, vendor: 'Google Inc.', hasWebGpu: false })).toBe('asyncify');
   });
 });

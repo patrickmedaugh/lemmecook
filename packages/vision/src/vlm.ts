@@ -1,12 +1,15 @@
 // Runs a vision-language model with Transformers.js. Shared by the browser
 // worker and the Node bake-off runner, so both use the same model files and
 // the same steps. The library is passed in (structural type), which keeps this
-// file testable and lets the app build while the dependency is blocked.
+// file testable in Node without loading the library.
 import type { ReadProgress } from '@lemmecook/core';
 import { ON_DEVICE_MODELS, type Device, type OnDeviceModel, type OnDeviceModelId } from './models';
 import { MAX_NEW_TOKENS, ON_DEVICE_PROMPT } from './prompt';
 
-/** The parts of Transformers.js we use. UNVERIFIED against the real API (huggingface.co blocked). */
+/**
+ * The parts of Transformers.js we use. Checked against the installed 4.x types:
+ * transformers-loader.ts asserts the real module `satisfies` this shape.
+ */
 export interface TransformersLike {
   env: { allowLocalModels: boolean; useBrowserCache?: boolean };
   AutoProcessor: { from_pretrained(repo: string, options?: Record<string, unknown>): Promise<ProcessorLike> };
@@ -25,12 +28,18 @@ export interface TensorLike {
 
 export interface ProcessorLike {
   (...args: unknown[]): Promise<Record<string, unknown> & { input_ids: TensorLike }>;
-  apply_chat_template(messages: unknown[], options: Record<string, unknown>): string;
-  batch_decode(ids: TensorLike, options: Record<string, unknown>): string[];
+  /** Returns a string when called with `tokenize: false`. */
+  apply_chat_template(messages: unknown[], options: Record<string, unknown>): unknown;
+  batch_decode(ids: TensorLike | number[][], options: Record<string, unknown>): string[];
 }
 
 export interface ModelLike {
-  generate(inputs: Record<string, unknown>): Promise<TensorLike>;
+  /** A tensor of token ids (or a ModelOutput object if return_dict_in_generate were set; we never set it). */
+  generate(inputs: Record<string, unknown>): Promise<unknown>;
+}
+
+function isTensorLike(value: unknown): value is TensorLike {
+  return typeof value === 'object' && value !== null && Array.isArray((value as TensorLike).dims) && typeof (value as TensorLike).slice === 'function';
 }
 
 /** Transformers.js progress_callback payload (subset). */
@@ -115,12 +124,14 @@ export async function describeFoods(
   const { processor, model } = await loadModel(tf, modelId, device, onProgress);
   onProgress({ stage: 'reading' });
   const messages = [{ role: 'user', content: [{ type: 'image' }, { type: 'text', text: ON_DEVICE_PROMPT }] }];
-  const prompt = processor.apply_chat_template(messages, { add_generation_prompt: true });
+  const prompt = processor.apply_chat_template(messages, { add_generation_prompt: true, tokenize: false });
+  if (typeof prompt !== 'string') throw new Error('The model library returned an unexpected prompt.');
   const inputs =
     config.processorCall === 'image-text'
       ? await processor(image, prompt, { add_special_tokens: false })
       : await processor(prompt, [image], { do_image_splitting: false });
   const output = await model.generate({ ...inputs, max_new_tokens: MAX_NEW_TOKENS, do_sample: false });
+  if (!isTensorLike(output)) throw new Error('The model library returned an unexpected answer.');
   const promptLength = inputs.input_ids.dims.at(-1) ?? 0;
   const [text] = processor.batch_decode(output.slice(null, [promptLength, null]), { skip_special_tokens: true });
   return text ?? '';

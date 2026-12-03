@@ -18,8 +18,7 @@ async function handle(message: ReadMessage): Promise<void> {
   const reply = (r: WorkerReply) => scope.postMessage(r);
   try {
     const tf = await loadTransformers();
-    const { RawImage } = tf as unknown as { RawImage: { fromBlob(blob: Blob): Promise<unknown> } };
-    const image = await RawImage.fromBlob(new Blob([message.jpeg], { type: 'image/jpeg' }));
+    const image = await tf.RawImage.fromBlob(new Blob([message.jpeg], { type: 'image/jpeg' }));
     let readingStarted = 0;
     const text = await describeFoods(tf, message.modelId, message.device, image, (progress) => {
       if (progress.stage === 'reading') readingStarted = performance.now();

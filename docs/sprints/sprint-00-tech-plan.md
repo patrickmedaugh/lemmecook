@@ -43,5 +43,5 @@ Browser resizes to ≤1600 px JPEG (`apps/web/src/lib/resizePhoto.ts`, EXIF rota
 1. **Vercel function packaging unverified** (api.vercel.com blocked). Workspace packages export `dist/` (built by `postinstall`, `tsc --noCheck`) for Node; a local compile-and-call of the handlers works. Check on first preview deploy.
 2. Automated bake-off is **BLOCKED** here: no model downloads, no Gemini. The harness and scorer are built and tested; the owner's on-phone scores still work.
 3. A 1.6B model may be slow on phones; WebGPU on iOS Safari needs iOS 26+. Fallback to 450M; speed is measured, not assumed.
-4. `@huggingface/transformers` pulls `onnxruntime-node` + `sharp` on install; if its install script needs blocked hosts, flag it rather than work around.
+4. `@huggingface/transformers` pulls `onnxruntime-node` + `sharp` on install. **Resolved 2026-12-03:** repo `.npmrc` `onnxruntime-node-install=skip` (documented opt-out of the optional CUDA download); ORT wasm served from our build (see DECISIONS).
 5. TypeScript pinned to 6.0.x (typescript-eslint supports < 6.1).

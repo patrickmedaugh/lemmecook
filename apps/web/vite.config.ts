@@ -81,5 +81,8 @@ export default defineConfig(({ mode }) => {
     server: { port: 5173, strictPort: true },
     base: '/',
     build: { outDir: 'dist', sourcemap: true },
+    // Module worker (reader.ts uses type: 'module'); lets the on-device reader
+    // lazy-load Transformers.js as its own chunk.
+    worker: { format: 'es' as const },
   };
 });

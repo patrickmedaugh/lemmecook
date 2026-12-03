@@ -8,8 +8,8 @@
 //       harness self-test with the fake reader (never written as a real result)
 //   node packages/vision/scripts/bakeoff.ts --run on-device --model lfm2.5-vl-450m [--out run.json] [--write]
 //       the real on-device reader in headless Chromium (same worker and model
-//       files as the phone). Needs @huggingface/transformers installed and
-//       huggingface.co reachable — both BLOCKED in the team session (2026-12-03).
+//       files as the phone). Needs huggingface.co reachable — BLOCKED in the
+//       team session (2026-12-03).
 //   node packages/vision/scripts/bakeoff.ts --run cloud --live [--max-photos 20] [--out run.json] [--write]
 //       Gemini, LIVE calls (GEMINI_API_KEY in the environment). At most once
 //       per sprint, never in CI (docs/TESTING.md §4).
