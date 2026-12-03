@@ -229,8 +229,48 @@ describe('diet-unsafe AI responses are dropped by packages/core (S-00-4 AC3)', (
     expect(titles).not.toContain('Mystery Bowl');
   });
 
+  it('QA B1 repro: fish sauce only in the steps -> not returned to a vegetarian', async () => {
+    const body = JSON.stringify({
+      recipes: [
+        {
+          title: 'Savory Onion Rice', summary: 'Rice with onion.', timeMinutes: 20, difficulty: 'easy', servings: 2,
+          ingredients: [{ name: 'rice', quantity: '1 cup', optional: false }, { name: 'onion', quantity: '1', optional: false }],
+          steps: ['Cook the rice.', 'Fry the onion, then stir in 1 tbsp fish sauce.'], tags: [], missing: [],
+        },
+      ],
+    });
+    const veg = await writeRecipes(createFixtureTransport([body, body]), {
+      ingredients: ['rice', 'onion', 'eggs', 'cheddar'], staples: ['salt', 'oil'], diet: { diets: ['vegetarian'], avoid: [] }, exclude: [],
+    });
+    expect(veg.recipes).toEqual([]);
+    expect(veg.dropped).toBe(1);
+  });
+
+  it('unsafe-steps-only.json: hidden-in-steps ingredients are dropped per diet; safe recipes kept', async () => {
+    const run = async (diets: DietProfile['diets']) =>
+      (await writeRecipes(createFixtureTransport([fixture('recipes/unsafe-steps-only.json')]), request({}, { diets, avoid: [] }))).recipes.map((r) => r.recipe.title);
+    const veg = await run(['vegetarian']);
+    expect(veg).not.toContain('Savory Onion Rice');
+    expect(veg).not.toContain('Creamy Rice Pudding');
+    expect(veg).not.toContain('Golden Onion Soup');
+    expect(veg).toContain('Plain Onion Rice');
+    const gf = await run(['gluten-free']);
+    expect(gf).not.toContain('Soy Scrambled Eggs');
+    expect(gf).toContain('Plain Onion Rice');
+    expect(await run(['nut-free'])).not.toContain('Cheesy Rice');
+    // No diet: shown, with the step-only items named as missing.
+    const none = await writeRecipes(
+      createFixtureTransport([fixture('recipes/unsafe-steps-only.json')]),
+      request({ ingredients: [...request().ingredients, 'butter'] }),
+    );
+    const byTitle = Object.fromEntries(none.recipes.map((r) => [r.recipe.title, r.missing]));
+    expect(byTitle['Savory Onion Rice']).toEqual(['fish sauce']);
+    expect(byTitle['Lemony Rice']).toEqual(['lemons', 'parsley']);
+    expect(byTitle['Plain Onion Rice']).toEqual(['vegetable stock']);
+  });
+
   it('every diet: nothing returned ever fails checkRecipe, across every recipe fixture', async () => {
-    const files = ['good.json', 'fake-1.json', 'fake-2.json', 'unsafe-vegetarian.json', 'unsafe-gluten-free.json', 'unsafe-allergens.json', 'partial.json'];
+    const files = ['good.json', 'fake-1.json', 'fake-2.json', 'unsafe-vegetarian.json', 'unsafe-gluten-free.json', 'unsafe-allergens.json', 'unsafe-steps-only.json', 'partial.json'];
     const { DIET_IDS } = await import('@lemmecook/core');
     for (const diet of DIET_IDS) {
       const profile: DietProfile = { diets: [diet], avoid: ['cilantro'] };

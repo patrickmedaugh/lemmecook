@@ -121,8 +121,15 @@ export interface NameAnalysis {
   notes: Partial<Record<FoodTag, string>>;
   /** Words we couldn't place. Non-empty means we don't fully know what's in it. */
   unknownWords: string[];
-  /** A free-from claim ("vegan X") we can't verify for allergies, so treat as unknown for allergies. */
+  /**
+   * A free-from claim ("vegan X", "anchovy-free caesar") on something our
+   * tables don't list. We can't verify it, so it never makes a diet pass.
+   */
   unverifiedClaim: boolean;
+  /** Tags the claim says are absent (what a claim would otherwise remove). */
+  claimedAbsent: Set<FoodTag>;
+  /** The claim words as written ("vegan", "anchovy-free"). */
+  claimWords: string[];
 }
 
 function stripLeadingAmount(s: string): string {
@@ -198,6 +205,8 @@ export function analyzeName(input: string): NameAnalysis {
     notes: {},
     unknownWords: [],
     unverifiedClaim: false,
+    claimedAbsent: new Set(),
+    claimWords: [],
   };
   const add = (entry: FoodEntry) => {
     result.entries.push(entry);
@@ -231,26 +240,90 @@ export function analyzeName(input: string): NameAnalysis {
     if (matched) continue;
     const word = words[i] ?? '';
     const freeFrom = FREE_FROM[word];
+    const genericFree = /^([a-z']+)-free$/.exec(word);
     if (freeFrom) {
       for (const t of freeFrom) removed.add(t);
+      result.claimWords.push(word);
+    } else if (genericFree?.[1]) {
+      // "anchovy-free", "pork-free": a claim about a food we know.
+      const claimed = lookupKey(genericFree[1]);
+      if (claimed) {
+        for (const t of claimed.tags) result.claimedAbsent.add(t);
+        result.claimWords.push(word);
+        result.unverifiedClaim = true;
+      } else {
+        result.unknownWords.push(word);
+      }
     } else if (!MODIFIERS.has(word) && !STOPWORDS.has(word) && !/^[\d./%-]+$/.test(word)) {
       result.unknownWords.push(word);
     }
     i += 1;
   }
   if (removed.size > 0) {
-    let removedSomething = false;
     for (const tag of removed) {
       if (result.tags.delete(tag)) {
-        removedSomething = true;
+        result.claimedAbsent.add(tag);
         delete result.notes[tag];
       }
     }
-    // "vegan sausages" is fine for a vegan, but we don't know what it's made
-    // of instead: treat it as unknown for allergies (hide, don't guess).
-    if (removedSomething) result.unverifiedClaim = true;
+    // "vegan sausages" (when not in our tables): we don't know what it's made
+    // of instead, so the claim can't make any diet or allergy pass.
+    if (result.claimedAbsent.size > 0) result.unverifiedClaim = true;
   }
   return result;
+}
+
+/** A known food mentioned in free text (recipe steps, summary). */
+export interface TextMention {
+  /** The words as found, cleaned and singular ("fish sauce"). */
+  phrase: string;
+  entry: FoodEntry;
+}
+
+/**
+ * Words in steps that look like foods but are tools or verbs here
+ * ("stock pot", "cream the butter", "toast the seeds", "loaf tin").
+ */
+const NOT_FOOD_IN_TEXT: RegExp[] = [
+  /\bstock ?pots?\b/g,
+  /\b(fish|egg|cheese|pasta|bread|meat|pizza|cake|cookie|biscuit|muffin|loaf|pie|rice|butter|nut|pepper|salt|milk|honey) (slice|spatula|timer|grater|cloth|knife|knives|cracker|mill|grinder|thermometer|mallet|tin|tins|pan|pans|dish|stone|cutter|cutters|sheet|sheets|cooker|machine|pot|kettle|ring|rings|cup|cups|poacher|slicer|dipper|bag|paper|tray|board|mould|mold|rack|press|frother|bowl)\b/g,
+  /\bcheese ?cloth\b/g,
+  /\bnutcracker\b/g,
+  /\b(cream|creamed|creaming) (the|together|until|with)\b/g,
+  /\b(toast|toasted|toasting) (the|them|it|in|on|until|for|lightly|briefly|gently|a|each|both|until)\b/g,
+  /\bbutter (the|a|your|some) (pan|dish|tin|ramekin|ramekins|mould|mold|baking)/g,
+];
+
+/**
+ * Every known food named in a piece of text, longest phrase first
+ * ("peanut butter" is one mention, not "peanut" + "butter"). Unknown words
+ * are ignored. Phrases never cross punctuation.
+ */
+export function scanText(text: string): TextMention[] {
+  let s = text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  s = s.replace(/[’‘`]/g, "'").replace(/&/g, ' and ');
+  for (const re of NOT_FOOD_IN_TEXT) s = s.replace(re, ' | ');
+  s = s.replace(/[.,;:!?()[\]{}"/]+/g, ' | ').replace(/[^a-z0-9'| -]+/g, ' ');
+  const mentions: TextMention[] = [];
+  for (const chunk of s.split('|')) {
+    const words = chunk.split(/\s+/).filter(Boolean).map((w) => w.replace(/^-+|-+$/g, '')).filter(Boolean);
+    let i = 0;
+    while (i < words.length) {
+      let matched = false;
+      for (let len = Math.min(MAX_PHRASE_WORDS, words.length - i); len >= 1; len--) {
+        const phrase = words.slice(i, i + len).join(' ');
+        const entry = lookupKey(phrase);
+        if (entry) {
+          mentions.push({ phrase: keyOf(phrase), entry });
+          i += len;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) i += 1;
+    }
+  }
+  return mentions;
 }
 
 /**
@@ -306,7 +379,14 @@ export function suggestIngredients(prefix: string, limit = 8): string[] {
     else if (l.startsWith(p)) rank = 1;
     else if (l.split(' ').some((w) => w.startsWith(p))) rank = 3;
     else return;
-    if (!isCanonical) rank += 1;
+    if (!isCanonical && rank > 0) {
+      // A synonym only counts when the word typed is about this food, not a
+      // different one: "eg" must not offer "fresh pasta" via "egg pasta".
+      const word = l.split(' ').find((w) => w.startsWith(p)) ?? '';
+      const other = lookupKey(word) ?? lookupKey(word.split('-')[0] ?? '');
+      if (other && other !== entry) return;
+      rank += 1;
+    }
     if (!entry.common) rank += 0.5;
     const current = best.get(entry.name);
     if (!current || rank < current.rank) best.set(entry.name, { name: entry.name, rank });

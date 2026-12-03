@@ -151,6 +151,19 @@ describe('suggestIngredients (S-00-3 AC1)', () => {
     expect(suggestIngredients('eg')[0]).toBe('eggs');
   });
 
+  it('regression (QA B4): "eg" does not offer unrelated foods through a synonym ("egg pasta" -> fresh pasta)', () => {
+    const s = suggestIngredients('eg', 20);
+    expect(s).not.toContain('fresh pasta');
+    expect(s).not.toContain('vegan mayonnaise');
+    expect(s.slice(0, 2)).toEqual(['eggs', 'eggplant']);
+  });
+
+  it('synonyms that are the same food still work', () => {
+    expect(suggestIngredients('scall')).toContain('green onions');
+    expect(suggestIngredients('aube')).toContain('eggplant');
+    expect(suggestIngredients('phil')).toContain('cream cheese');
+  });
+
   it.each([
     ['mil', 'milk'],
     ['chick', 'chicken'],

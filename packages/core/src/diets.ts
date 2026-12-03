@@ -2,6 +2,7 @@
 // that fails is never shown (CLAUDE.md rule 6). Pure.
 import type { FoodTag } from './ingredient-data.js';
 import { analyzeName, ancestorsOf, groupsOf, normalizeName } from './names.js';
+import { unlistedMentions } from './steps.js';
 import { cleanName, singularizePhrase } from './text.js';
 import type { DietCheckResult, DietId, DietProfile, DietViolation, Recipe } from './types.js';
 
@@ -110,14 +111,21 @@ function matchesAvoid(name: string, avoid: string, tags: Set<FoodTag>): boolean 
   );
 }
 
-/**
- * Check one ingredient against a diet profile. ok=false means it must not be
- * used: the list greys it out, and any recipe containing it is never shown.
- */
-export function checkIngredient(name: string, profile: DietProfile): DietCheckResult {
+/** Diets that aren't allergies: vegetarian, vegan, pescatarian. */
+const LIFESTYLE_DIETS: readonly DietId[] = ['vegetarian', 'vegan', 'pescatarian'];
+
+interface CheckMode {
+  /** Hide names we can't fully place (ingredients: yes; titles: no). */
+  unknowns: boolean;
+  /** Free-from claims we can't verify fail the diets they claim to suit (ingredients: yes; titles: no). */
+  claims: boolean;
+}
+
+function checkName(name: string, profile: DietProfile, mode: CheckMode): DietViolation[] {
   const analysis = analyzeName(name);
   const violations: DietViolation[] = [];
   const label = name.trim();
+  const unknown = analysis.entries.length === 0 || analysis.unknownWords.length > 0;
 
   for (const diet of profile.diets) {
     const rule = DIET_RULES[diet];
@@ -129,6 +137,18 @@ export function checkIngredient(name: string, profile: DietProfile): DietCheckRe
         ingredient: label,
         rule: diet,
         message: `skipped — you're ${DIET_LABELS[diet]}${note ? ` (${note})` : ''}`,
+      });
+    } else if (mode.claims && analysis.unverifiedClaim && rule.some((t) => analysis.claimedAbsent.has(t))) {
+      violations.push({
+        ingredient: label,
+        rule: diet,
+        message: `skipped — we can’t check that "${analysis.claimWords.join(' ')}" is ${DIET_LABELS[diet]}`,
+      });
+    } else if (mode.unknowns && unknown && LIFESTYLE_DIETS.includes(diet)) {
+      violations.push({
+        ingredient: label,
+        rule: diet,
+        message: `skipped — we can’t check this one is ${DIET_LABELS[diet]}`,
       });
     }
   }
@@ -144,30 +164,79 @@ export function checkIngredient(name: string, profile: DietProfile): DietCheckRe
     }
   }
 
-  const unknown = analysis.entries.length === 0 || analysis.unknownWords.length > 0 || analysis.unverifiedClaim;
-  if (unknown && hasAllergy(profile) && violations.length === 0) {
+  if (mode.unknowns && (unknown || analysis.unverifiedClaim) && hasAllergy(profile) && violations.length === 0) {
     violations.push({
       ingredient: label,
       rule: 'unknown-with-allergy',
       message: 'skipped — we can’t check this one for your allergies',
     });
   }
+  return violations;
+}
 
+/**
+ * Check one ingredient against a diet profile. ok=false means it must not be
+ * used: the list greys it out, and any recipe containing it is never shown.
+ * Hide, don't guess: an ingredient we can't fully place is hidden for any
+ * allergy and for vegetarian/vegan/pescatarian, and a free-from claim we
+ * can't verify ("anchovy-free caesar") never makes a diet pass.
+ */
+export function checkIngredient(name: string, profile: DietProfile): DietCheckResult {
+  const violations = checkName(name, profile, { unknowns: true, claims: true });
   return { ok: violations.length === 0, violations };
 }
 
 /**
- * Check every ingredient of a recipe (optional ones too — they're shown).
- * The recipe title is checked as well, so "Bacon pasta" with bacon left out
- * of the list still fails. ok=false means never show it.
+ * Check a recipe. ok=false means never show it. Checked:
+ * - every listed ingredient, optional ones too (they're shown);
+ * - foods named in the title, summary or steps but not on the list ("stir in
+ *   fish sauce", "Bacon carbonara" with bacon left off) — any that breaks a
+ *   diet or the never-use list fails the recipe. A word that refers to a
+ *   listed item ("the pasta" for "gluten-free pasta") is that item.
  */
 export function checkRecipe(recipe: Recipe, profile: DietProfile): DietCheckResult {
   const violations: DietViolation[] = [];
   for (const ingredient of recipe.ingredients) {
     violations.push(...checkIngredient(ingredient.name, profile).violations);
   }
-  // Title: only explicit diet/avoid hits (titles are full of unknown words like "easy").
-  const title = checkIngredient(recipe.title, { diets: profile.diets, avoid: profile.avoid });
-  violations.push(...title.violations.filter((v) => v.rule !== 'unknown-with-allergy'));
+  // Title, summary and steps: any food they name that isn't on the list (or
+  // the dish itself) is checked like an ingredient.
+  for (const mention of unlistedMentions(recipe, { includeTitle: true })) {
+    for (const diet of profile.diets) {
+      const hit = DIET_RULES[diet]?.find((tag) => mention.entry.tags.includes(tag));
+      if (hit) {
+        const note = mention.entry.notes[hit];
+        violations.push({
+          ingredient: mention.phrase,
+          rule: diet,
+          message: `skipped — you're ${DIET_LABELS[diet]} (the recipe uses ${mention.phrase}${note ? `: ${note}` : ''})`,
+        });
+      }
+    }
+    for (const avoid of profile.avoid) {
+      if (avoid.trim() && matchesAvoid(mention.name, avoid, new Set(mention.entry.tags))) {
+        violations.push({ ingredient: mention.phrase, rule: 'avoid', message: `skipped — "${avoid.trim()}" is on your never-use list` });
+        break;
+      }
+    }
+  }
+  // Never-use words anywhere in the steps or summary, even ones our tables don't know.
+  const text = singularWords(cleanText([recipe.title, recipe.summary ?? '', ...recipe.steps].join(' ')));
+  for (const avoid of profile.avoid) {
+    const key = singularWords(cleanText(avoid));
+    if (key && containsPhrase(text, key) && !violations.some((v) => v.rule === 'avoid')) {
+      violations.push({ ingredient: avoid.trim(), rule: 'avoid', message: `skipped — "${avoid.trim()}" is on your never-use list` });
+    }
+  }
   return { ok: violations.length === 0, violations };
+}
+
+function cleanText(s: string): string {
+  return s
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9' -]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }

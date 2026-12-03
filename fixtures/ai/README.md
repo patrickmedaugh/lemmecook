@@ -22,6 +22,7 @@
 |---|---|---|
 | `good.json` | 8 recipes for eggs, milk, onions, green onions, cheddar, rice, pasta | 7 shown in 3 groups, 1 dropped (needs 4 more) |
 | `partial.json` | 2 good + 4 schema-invalid | 2 shown, 4 dropped |
+| `unsafe-steps-only.json` | fish sauce, soy sauce, gelatin, Worcestershire (in the summary) and pesto named **only in the steps/summary**, not the ingredient list (QA B1); one safe recipe whose steps say "the stock" (= vegetable stock) and one that serves "lemon wedges and parsley" without listing them | each unsafe one dropped for its diet; the safe one kept; the lemon one needs lemons + parsley (missing-2) |
 | `wrong-missing.json` | the AI's own `missing` lists are wrong | core recomputes; one dropped |
 | `unsafe-vegetarian.json` | gelatin, fish sauce, Worcestershire, chicken stock + Parmesan, lard, optional anchovies (all tagged "vegetarian" by the AI) | 6 dropped, 2 safe shown |
 | `unsafe-gluten-free.json` | soy sauce, flour, stock cubes, teriyaki, oats; one uses gluten-free tamari | 5 dropped, 2 shown |

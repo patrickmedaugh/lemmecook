@@ -3,6 +3,7 @@
 // list is never trusted. Pure.
 import { checkRecipe } from './diets.js';
 import { ancestorsOf, findEntry, normalizeName } from './names.js';
+import { unlistedMentions } from './steps.js';
 import type { DietProfile, DietViolation, MatchGroup, RankedRecipe, Recipe } from './types.js';
 
 export const MAX_MISSING = 2;
@@ -116,6 +117,19 @@ export function matchRecipes(
         const name = normalizeName(parts[0] ?? ingredient.name);
         if (!missing.includes(name)) missing.push(name);
       }
+    }
+
+    // Foods the steps use but the list leaves out ("serve with lemon wedges")
+    // are needed too, so "Make it now" stays truthful.
+    for (const mention of unlistedMentions(recipe)) {
+      if (mention.generic) continue;
+      const fromList = findCover(haveItems, mention.name);
+      if (fromList) {
+        noteUse(fromList);
+        continue;
+      }
+      if (findCover(stapleItems, mention.name)) continue;
+      if (!missing.includes(mention.name)) missing.push(mention.name);
     }
 
     if (missing.length > MAX_MISSING) {

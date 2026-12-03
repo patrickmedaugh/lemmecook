@@ -140,6 +140,37 @@ describe('matchRecipes (S-00-5)', () => {
   });
 });
 
+describe('foods used only in the steps (QA B1)', () => {
+  const withSteps = (title: string, ingredients: string[], steps: string[]): Recipe => ({ ...recipe(title, ingredients), steps });
+
+  it('QA repro: fish sauce in a step -> dropped for a vegetarian, never "Make it now"', () => {
+    const r = withSteps('Savory Onion Rice', ['rice', 'onion'], ['Cook the rice.', 'Fry the onion, then stir in 1 tbsp fish sauce.']);
+    const veg = matchRecipes([r], ['rice', 'onion', 'eggs', 'cheddar'], ['salt', 'oil'], { diets: ['vegetarian'], avoid: [] });
+    expect(veg.ranked).toEqual([]);
+    expect(veg.dropped[0]?.reason).toBe('diet');
+    // With no diet it is shown, but fish sauce is named as missing.
+    const none = matchRecipes([r], ['rice', 'onion', 'eggs', 'cheddar'], ['salt', 'oil'], NONE);
+    expect(none.ranked[0]).toMatchObject({ group: 'missing-1', missing: ['fish sauce'] });
+  });
+
+  it('staples and list items named in the steps are not missing; general words never are', () => {
+    const r = withSteps('Rice', ['rice'], ['Boil the rice in salted water.', 'Stir in the butter, season with pepper and serve with the vegetables.']);
+    expect(matchRecipes([r], ['rice', 'butter'], STAPLES, NONE).ranked[0]).toMatchObject({ group: 'make-now', missing: [], uses: ['rice', 'butter'] });
+  });
+
+  it('unlisted step items count toward the >2 limit', () => {
+    const r = withSteps('Fancy rice', ['rice'], ['Cook the rice.', 'Top with saffron, lobster and chives.']);
+    expect(matchRecipes([r], ['rice'], STAPLES, NONE).dropped[0]).toMatchObject({ reason: 'too-many-missing' });
+  });
+
+  it('keepDietSafe drops a shown recipe whose steps break a newly ticked diet', () => {
+    const r = withSteps('Savory Onion Rice', ['rice', 'onion'], ['Stir in fish sauce.']);
+    const shown = matchRecipes([r], ['rice', 'onion', 'fish sauce'], [], NONE).ranked;
+    expect(shown).toHaveLength(1);
+    expect(keepDietSafe(shown, { diets: ['vegetarian'], avoid: [] })).toEqual([]);
+  });
+});
+
 describe('matchRecipes never returns a recipe that breaks the diet (S-00-4 AC3)', () => {
   const unsafe: [DietProfile, Recipe][] = [
     [{ diets: ['vegetarian'], avoid: [] }, recipe('Panna cotta', ['milk', 'cream', 'sugar', 'gelatin'])],

@@ -251,9 +251,10 @@ block({ tags: ['fish'], groups: ['fish', 'seafood'] }, `
   dashi | dashi stock, hondashi
 `);
 item('fish sauce | nam pla, nuoc mam, patis', ['fish'], { fish: 'fish sauce is made from fermented fish' }, ['fish']);
-item('worcestershire sauce | worcester sauce, worcestershire, lea and perrins', ['fish', 'gluten'], {
+item('worcestershire sauce | worcester sauce, worcestershire, lea and perrins', ['fish', 'gluten', 'soy'], {
   fish: 'Worcestershire sauce contains anchovies',
   gluten: 'Worcestershire sauce often contains malt vinegar (barley)',
+  soy: 'some Worcestershire sauces contain soy',
 }, ['fish']);
 item('caesar dressing', ['fish', 'egg', 'dairy', 'animal'], {
   fish: 'Caesar dressing contains anchovies',
@@ -422,6 +423,26 @@ item('quorn | mycoprotein, quorn mince, quorn pieces', ['egg', 'gluten'], {
   gluten: 'many Quorn products contain wheat',
 });
 
+
+// Hidden animal products (QA B2). Made from animals or insects; vegetarians
+// and vegans avoid them, so they're tagged 'animal' (and fish where it is fish).
+item('isinglass', ['animal', 'fish'], { animal: 'isinglass is made from fish bladders', fish: 'isinglass is made from fish' });
+item('carmine | cochineal, carminic acid, e120, natural red 4, crimson lake', ['animal'], { animal: 'carmine (cochineal) is made from insects' });
+item('bone char sugar | bone char', ['animal'], { animal: 'bone char is made from animal bones' });
+item('shellac | confectioner\'s glaze, confectioners glaze, e904', ['animal'], { animal: 'shellac is made by insects' });
+item('l-cysteine | cysteine, e920', ['animal'], { animal: 'L-cysteine is often made from feathers or hair' });
+item('collagen | collagen powder, collagen peptides', ['animal'], { animal: 'collagen is made from animal skin and bones' });
+item('fish oil | cod liver oil, omega-3 fish oil', ['fish'], { fish: 'fish oil is made from fish' }, ['fish']);
+item('castoreum', ['animal'], { animal: 'castoreum comes from beavers' });
+item('pepsin', ['animal'], { animal: 'pepsin comes from pig stomachs' });
+item('bee pollen | beeswax', ['honey'], { honey: 'made by bees' });
+item('kimchi | kimchee, napa cabbage kimchi', ['shellfish', 'fish'], {
+  shellfish: 'kimchi is traditionally made with salted shrimp',
+  fish: 'kimchi is usually made with fish sauce',
+});
+item('vegan kimchi', []);
+item('duck eggs | goose eggs', ['egg'], {}, ['egg', 'eggs']);
+
 // ---------------------------------------------------------------------------
 // Honey (vegan only)
 // ---------------------------------------------------------------------------
@@ -501,7 +522,7 @@ block({ tags: ['gluten'], groups: ['gluten', 'wheat'] }, `
   beer | ale, lager, stout, ipa
   stuffing | stuffing mix
   yeast extract | marmite, vegemite
-  batter | batter mix
+  batter mix | pancake batter mix
   pancake mix
   taco shells | hard taco shells
 `);
@@ -697,7 +718,6 @@ block({ groups: ['vegetable', 'vegetables'] }, `
   capers
   pickles | gherkins, dill pickles, cornichons
   sauerkraut
-  kimchi
   seaweed | nori, nori sheets, kombu, wakame, kelp
   plantains
   cassava | yuca, manioc
@@ -711,13 +731,13 @@ block({ groups: ['fruit'] }, `
   *apples | apple, granny smith, gala apples, bramley apples, cooking apples
   *bananas | banana
   *lemons | lemon
-  lemon juice
-  lemon zest
+  lemon juice > lemons
+  lemon zest > lemons
   *limes | lime
-  lime juice
+  lime juice > limes
   oranges | orange, navel oranges, blood oranges
-  orange juice | oj
-  orange zest
+  orange juice | oj > oranges
+  orange zest > oranges
   clementines | mandarins, satsumas, tangerines, mandarin oranges, cuties
   grapefruit
   *strawberries | strawberry
@@ -763,7 +783,7 @@ block({ groups: ['grain', 'grains'] }, `
   arborio rice | risotto rice, carnaroli > rice
   sushi rice | short grain rice, sticky rice, glutinous rice > rice
   wild rice
-  rice noodles | rice vermicelli, rice sticks, pad thai noodles, flat rice noodles
+  rice noodles | rice vermicelli, rice sticks, pad thai noodles, flat rice noodles > noodles
   glass noodles | cellophane noodles, bean thread noodles, mung bean noodles
   quinoa
   polenta | cornmeal, grits, corn grits

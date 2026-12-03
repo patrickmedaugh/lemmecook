@@ -1,0 +1,210 @@
+{
+  "recipes": [
+    {
+      "title": "Savory Onion Rice",
+      "summary": "Savory Onion Rice.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "onion",
+          "quantity": "1",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Cook the rice.",
+        "Fry the onion, then stir in 1 tbsp fish sauce."
+      ],
+      "tags": [
+        "vegetarian"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Soy Scrambled Eggs",
+      "summary": "Soy Scrambled Eggs.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "2",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Beat the eggs.",
+        "Scramble eggs with a dash of soy sauce.",
+        "Top with green onions."
+      ],
+      "tags": [
+        "gluten-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Creamy Rice Pudding",
+      "summary": "Creamy Rice Pudding.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1/2 cup",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "2 cups",
+          "optional": false
+        },
+        {
+          "name": "sugar",
+          "quantity": "1/4 cup",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Simmer rice in milk with sugar.",
+        "Stir in a sheet of gelatin to set."
+      ],
+      "tags": [
+        "vegetarian"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Golden Onion Soup",
+      "summary": "A rich soup finished with a splash of Worcestershire sauce.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "onions",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "butter",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "water",
+          "quantity": "1 litre",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Soften the onions in butter.",
+        "Add the water.",
+        "Season and serve."
+      ],
+      "tags": [
+        "vegetarian"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Cheesy Rice",
+      "summary": "Cheesy Rice.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "cheddar",
+          "quantity": "1/2 cup",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Cook the rice.",
+        "Stir in the cheddar and a spoonful of pesto."
+      ],
+      "tags": [
+        "nut-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Plain Onion Rice",
+      "summary": "Plain Onion Rice.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "onions",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": "2 cups",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Fry the onions in a little oil.",
+        "Add the rice and the stock and simmer until tender.",
+        "Season with salt."
+      ],
+      "tags": [
+        "vegetarian",
+        "gluten-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Lemony Rice",
+      "summary": "Lemony Rice.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "butter",
+          "quantity": "1 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Cook the rice.",
+        "Stir in the butter and serve with lemon wedges and fresh parsley."
+      ],
+      "tags": [],
+      "missing": []
+    }
+  ]
+}
