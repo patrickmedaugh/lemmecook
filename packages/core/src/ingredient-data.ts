@@ -114,7 +114,7 @@ block({ tags: ['meat'], groups: ['meat', 'pork', 'pig'] }, `
   salami | salame, genoa salami > pork
   pepperoni > pork
   mortadella > pork
-  nduja > pork
+  nduja | 'nduja > pork
   hot dogs | frankfurters, frankfurter, wieners, wiener, franks, hot dog sausages
   spam | luncheon meat > pork
 `);
@@ -378,7 +378,7 @@ block({
   gorgonzola > blue cheese
   manchego > cheese
 `);
-item('pesto | basil pesto, pesto sauce, pesto genovese', ['dairy', 'tree-nut', 'animal'], {
+item('pesto | basil pesto, pesto sauce, pesto genovese, pesto alla trapanese, trapanese pesto, pesto rosso, red pesto, sun-dried tomato pesto', ['dairy', 'tree-nut', 'animal'], {
   dairy: 'pesto contains cheese',
   'tree-nut': 'pesto contains pine nuts (sometimes other nuts)',
   animal: 'pesto contains Parmesan, made with animal rennet',
@@ -606,6 +606,37 @@ item("m&m's | m and m's, m&ms, m and ms", ['dairy', 'soy', 'peanut'], { peanut: 
 item('kit kat | kitkat', ['gluten', 'dairy', 'soy'], {});
 item('knox gelatin | knox', ['animal'], { animal: 'gelatin is made from animal bones and skin' });
 item('gardein | morningstar, morningstar farms, tofurky', ['soy', 'gluten', 'egg'], { egg: 'some of these products contain egg' });
+
+
+// Mixes, condiments and cured foods with hidden animal or allergen content (QA B8).
+item('furikake', ['fish', 'soy', 'gluten'], {
+  fish: 'furikake usually contains bonito (fish)',
+  soy: 'furikake often contains soy sauce',
+  gluten: 'furikake often contains soy sauce made with wheat',
+}, ['fish']);
+item('boquerones | marinated anchovies, white anchovies', ['fish'], { fish: 'boquerones are anchovies' }, ['fish']);
+item('garum | colatura, colatura di alici', ['fish'], { fish: 'garum and colatura are fermented fish sauces' }, ['fish']);
+item('bottarga | mojama', ['fish'], { fish: 'bottarga and mojama are cured fish' }, ['fish']);
+item('lardo', ['meat', 'animal'], { meat: 'lardo is cured pork fat' }, ['pork', 'meat']);
+item('sobrasada | sobrassada', ['meat'], { meat: 'sobrasada is a pork sausage' }, ['pork', 'meat']);
+item('dukkah | duqqa, dukka', ['tree-nut'], { 'tree-nut': 'dukkah is made with hazelnuts or other nuts' }, ['nuts']);
+item('gianduja | gianduia', ['tree-nut', 'dairy', 'soy'], {
+  'tree-nut': 'gianduja is made with hazelnuts',
+  dairy: 'gianduja often contains milk',
+  soy: 'gianduja often contains soy lecithin',
+}, ['nuts']);
+item('romesco | romesco sauce', ['tree-nut', 'gluten'], {
+  'tree-nut': 'romesco is made with almonds or hazelnuts',
+  gluten: 'romesco is usually thickened with bread',
+}, ['nuts']);
+item('kecap manis | sweet soy sauce, ketjap manis', ['soy', 'gluten'], { gluten: 'kecap manis is usually made with wheat' }, ['soy']);
+item('char siu | char siu pork, chinese bbq pork, chinese barbecue pork', ['meat'], {}, ['pork', 'meat']);
+item('char siu sauce', ['soy', 'gluten', 'honey'], {
+  soy: 'char siu sauce is made with soy sauce',
+  gluten: 'char siu sauce usually contains wheat',
+  honey: 'char siu sauce often contains honey',
+});
+item('shichimi togarashi | shichimi, togarashi, japanese seven spice', []);
 
 // ---------------------------------------------------------------------------
 // Tree nuts and peanuts

@@ -18,6 +18,8 @@ const MEAT = [
   'lamb', 'turkey', 'duck', 'sausages', 'chorizo', 'salami', 'pepperoni', 'prosciutto', 'pancetta', 'hot dogs',
   'meatballs', 'venison', 'veal', 'spam', 'black pudding', 'smoked bacon', 'rotisserie chicken', 'pulled pork',
   'beef jerky', 'chicken wings', 'lardons', 'corned beef', 'roast beef',
+  // QA B8
+  'lardo', 'sobrasada', 'char siu', "'nduja",
 ];
 const HIDDEN_ANIMAL = [
   'gelatin', 'gelatine', 'gelatin sheets', 'lard', 'suet', 'beef dripping', 'chicken stock', 'beef broth',
@@ -37,6 +39,8 @@ const HIDDEN_FISH = [
   'caesar dressing', 'imitation crab', 'barbecue sauce', 'thai red curry paste', 'ponzu',
   // QA B2
   'kimchi', 'isinglass', 'fish oil',
+  // QA B8
+  'furikake', 'boquerones', 'garum', 'colatura', 'bottarga', 'mojama',
 ];
 const SHELLFISH = [
   'shrimp', 'prawns', 'king prawns', 'crab', 'lobster', 'crayfish', 'scallops', 'mussels', 'clams', 'oysters',
@@ -72,12 +76,14 @@ const HIDDEN_GLUTEN = [
   'worcestershire sauce', 'malt vinegar', 'malt extract', 'marmite', 'stock cubes', 'chicken stock', 'gravy',
   'sausages', 'meatballs', 'oyster sauce', 'barbecue sauce', 'taco seasoning', 'oat milk', 'fish fingers',
   'imitation crab', 'bechamel', 'quorn', 'egg noodles', 'seitan', 'stuffing',
+  // QA B8
+  'kecap manis', 'romesco', 'furikake', 'char siu sauce',
 ];
 const TREE_NUTS = [
   'almonds', 'ground almonds', 'walnuts', 'pecans', 'cashews', 'pistachios', 'hazelnuts', 'macadamia nuts',
   'brazil nuts', 'pine nuts', 'chestnuts', 'almond milk', 'almond butter', 'almond flour', 'mixed nuts',
 ];
-const HIDDEN_TREE_NUTS = ['pesto', 'marzipan', 'nutella', 'praline', 'frangipane', 'amaretti', 'granola', 'baklava', 'vegan cheese', 'almond extract', 'nougat'];
+const HIDDEN_TREE_NUTS = ['pesto', 'marzipan', 'nutella', 'praline', 'frangipane', 'amaretti', 'granola', 'baklava', 'vegan cheese', 'almond extract', 'nougat', 'dukkah', 'gianduja', 'romesco', 'pesto alla trapanese'];
 const PEANUTS = ['peanuts', 'peanut butter', 'roasted peanuts', 'groundnuts'];
 const HIDDEN_PEANUTS = ['peanut oil', 'groundnut oil', 'satay sauce', 'mixed nuts', 'skippy'];
 const SOY = ['tofu', 'silken tofu', 'tempeh', 'edamame', 'soybeans', 'soy milk', 'soya milk'];
@@ -85,6 +91,8 @@ const HIDDEN_SOY = [
   'soy sauce', 'tamari', 'miso', 'teriyaki sauce', 'hoisin sauce', 'soy lecithin', 'textured vegetable protein',
   'gochujang', 'oyster sauce', 'chocolate', 'nutella', 'plant-based burger', 'black bean sauce', 'vegan cheese',
   'worcestershire sauce',
+  // QA B8
+  'kecap manis', 'furikake', 'natto', 'char siu sauce',
 ];
 
 // Things most diets allow; each diet table picks what applies.
@@ -268,6 +276,77 @@ describe('compound and described names', () => {
   it('"gluten-free soy sauce" is fine for gluten-free but still soy', () => {
     expect(checkIngredient('gluten-free soy sauce', only('gluten-free')).ok).toBe(true);
     expect(checkIngredient('gluten-free soy sauce', only('soy-free')).ok).toBe(false);
+  });
+});
+
+describe('mixes, condiments and cured foods (QA B8)', () => {
+  it.each([
+    ['furikake', ['vegetarian', 'vegan', 'soy-free', 'gluten-free']],
+    ['boquerones', ['vegetarian', 'vegan']],
+    ['dukkah', ['nut-free']],
+    ['garum', ['vegetarian', 'vegan']],
+    ['colatura di alici', ['vegetarian']],
+    ['bottarga', ['vegetarian', 'vegan']],
+    ['mojama', ['vegetarian']],
+    ['katsuobushi', ['vegetarian']],
+    ['bonito flakes', ['vegan']],
+    ['dashi', ['vegetarian']],
+    ['hondashi', ['vegetarian']],
+    ['lardo', ['vegetarian', 'pescatarian']],
+    ['pancetta', ['pescatarian']],
+    ['speck', ['vegetarian']],
+    ['chorizo', ['vegetarian']],
+    ['sobrasada', ['vegetarian']],
+    ['nduja', ['vegetarian']],
+    ["'nduja", ['vegetarian']],
+    ['praline', ['nut-free']],
+    ['marzipan', ['nut-free']],
+    ['frangipane', ['nut-free']],
+    ['nougat', ['nut-free', 'vegan']],
+    ['gianduja', ['nut-free', 'dairy-free']],
+    ['amaretti', ['nut-free']],
+    ['pesto alla trapanese', ['nut-free', 'vegetarian']],
+    ['romesco', ['nut-free', 'gluten-free']],
+    ['satay', ['peanut-free']],
+    ['miso', ['soy-free']],
+    ['natto', ['soy-free']],
+    ['tempeh', ['soy-free']],
+    ['kecap manis', ['soy-free', 'gluten-free']],
+    ['hoisin', ['soy-free', 'gluten-free']],
+    ['char siu', ['vegetarian']],
+    ['char siu sauce', ['vegan', 'gluten-free']],
+    ['gelatine', ['vegetarian']],
+    ['ghee', ['vegan', 'dairy-free']],
+    ['paneer', ['dairy-free']],
+    ['labneh', ['dairy-free']],
+    ['halloumi', ['vegan']],
+    ['quark', ['dairy-free']],
+    ['schmaltz', ['vegetarian']],
+    ['suet', ['vegetarian']],
+    ['tallow', ['vegetarian']],
+    ['lard', ['vegetarian', 'pescatarian']],
+  ] as [string, DietId[]][])('%s fails %j, as an ingredient and in a step', (name, diets) => {
+    for (const diet of diets) {
+      expect(checkIngredient(name, only(diet)).ok, `${name} / ${diet}`).toBe(false);
+      expect(checkRecipe({ ...recipe(['rice']), steps: [`Add the ${name}.`] }, only(diet)).ok, `step ${name} / ${diet}`).toBe(false);
+    }
+  });
+
+  it.each([
+    ["za'atar", ['vegan', 'nut-free', 'gluten-free', 'soy-free']],
+    ['tahini', ['vegan', 'nut-free', 'peanut-free', 'gluten-free']],
+    ['shichimi togarashi', ['vegan', 'nut-free', 'gluten-free']],
+    ['agar agar', ['vegan', 'vegetarian']],
+    ['paneer', ['vegetarian']],
+    ['halloumi', ['vegetarian']],
+    ['ghee', ['vegetarian']],
+    ['boquerones', ['pescatarian']],
+    ['dukkah', ['vegan', 'peanut-free']],
+  ] as [string, DietId[]][])('%s is fine for %j', (name, diets) => {
+    for (const diet of diets) {
+      expect(checkIngredient(name, only(diet)).ok, `${name} / ${diet}`).toBe(true);
+      expect(checkRecipe({ ...recipe(['rice']), steps: [`Add the ${name}.`] }, only(diet)).ok, `step ${name} / ${diet}`).toBe(true);
+    }
   });
 });
 
