@@ -1,0 +1,44 @@
+/* Warm and friendly (owner, 2026-12-03): cream background, rounded, food-card feel.
+   frontend-dev owns the design system; these are starting tokens. */
+:root {
+  --bg: #fbf5ea;
+  --surface: #fffdf8;
+  --text: #2d2418;
+  --muted: #6b5d4b;
+  --accent: #c8553d;
+  --accent-text: #ffffff;
+  --radius: 16px;
+  --tap: 44px;
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1a14;
+    --surface: #2a231b;
+    --text: #f5ecdf;
+    --muted: #c3b49f;
+    --accent: #e7765c;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+.shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+}
