@@ -24,7 +24,12 @@ const GUARD_MESSAGES = {
 } as const;
 
 const AI_ERRORS = {
-  quota: { status: 429, code: 'daily_cap', message: GUARD_MESSAGES.daily_cap },
+  // Google's own 429 can be a per-minute limit, not only the daily one.
+  quota: {
+    status: 429,
+    code: 'daily_cap',
+    message: "Google's free AI limit is reached for now. You can still type ingredients; try again in a few minutes or tomorrow.",
+  },
   unavailable: { status: 503, code: 'ai_unavailable', message: "The AI didn't answer. Please try again in a minute." },
   bad_response: { status: 502, code: 'ai_invalid', message: 'The AI sent back something we could not use. Please try again.' },
 } as const;

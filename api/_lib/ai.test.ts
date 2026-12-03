@@ -91,6 +91,11 @@ describe('AI failures become plain API errors', () => {
     expect(body.error.message).not.toMatch(/boom|x$/);
   });
 
+  it("Google's own limit says 'for now', not only 'tomorrow' (it can be per-minute)", async () => {
+    const body = (await aiErrorResponse(new GeminiError('quota', 'x')).json()) as { error: { message: string } };
+    expect(body.error.message).toMatch(/for now/);
+  });
+
   it('a throwing AI dependency never escapes the handler', async () => {
     const scan = vi.fn().mockRejectedValue(new GeminiError('quota', 'limit'));
     const res = await createRoutes({ guard: guard(), scan })['/api/scan']!(post('/api/scan', scanBody));
