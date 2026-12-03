@@ -880,3 +880,25 @@ textarea.results {
   padding: 8px 12px;
   line-height: 1.2;
 }
+
+#compare-title {
+  scroll-margin-top: 12px;
+}
+@media (max-width: 599px) {
+  .photo-preview {
+    max-height: 160px;
+  }
+  .reader-col .scores {
+    gap: 4px;
+  }
+  .reader-col .score {
+    padding: 6px 2px;
+  }
+  .reader-col .score dt {
+    font-size: 0.7rem;
+  }
+  .reader-col .score dd {
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+}

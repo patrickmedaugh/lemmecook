@@ -1,8 +1,9 @@
-import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
-import { ON_DEVICE_MODELS, type OnDeviceModelId } from '@lemmecook/vision';
+import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
+import { ON_DEVICE_MODELS, chooseModel, type OnDeviceModelId } from '@lemmecook/vision';
 import { CameraIcon, CloseIcon, ImageIcon, InfoIcon } from '../components/Icons';
 import { formatMb, formatPercent, formatSeconds, formatResults } from '../lib/bakeoffText';
 import { ON_DEVICE_PASS_MARK, meetsPassMark } from '../lib/food';
+import { hasWebGpu, isCached } from '../lib/readers';
 import type { Action, ReaderSlot } from '../state/actions';
 import type { BakeoffState, ReaderRun, RoundReader } from '../state/reducer';
 
@@ -22,8 +23,41 @@ const MODEL_IDS = Object.keys(ON_DEVICE_MODELS) as OnDeviceModelId[];
 export function BakeoffScreen({ bakeoff, photoUrl, photoError, dispatch, onPhoto, onRetryOnDevice, onCompare, onAddToList }: Props) {
   const [missed, setMissed] = useState('');
   const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle');
-  const model = ON_DEVICE_MODELS[bakeoff.modelId];
-  const firstRun = !bakeoff.modelsDownloaded.includes(bakeoff.modelId);
+  const [gpu, setGpu] = useState<boolean | null>(null);
+  const [cached, setCached] = useState<Partial<Record<OnDeviceModelId, boolean>>>({});
+  // Without WebGPU the reader swaps a WebGPU-only model for the smaller one (packages/vision).
+  const choice = gpu === null ? { modelId: bakeoff.modelId, fellBack: false } : chooseModel(bakeoff.modelId, gpu);
+  const model = ON_DEVICE_MODELS[choice.modelId];
+  const firstRun = !bakeoff.modelsDownloaded.includes(bakeoff.modelId) && !cached[choice.modelId];
+
+  // A new photo: bring the readers (and the download progress) into view.
+  useEffect(() => {
+    if (!bakeoff.roundId) return;
+    document.getElementById('compare-title')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [bakeoff.roundId]);
+
+  useEffect(() => {
+    let live = true;
+    hasWebGpu().then(
+      (ok) => live && setGpu(ok),
+      () => live && setGpu(false),
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let live = true;
+    const id = choice.modelId;
+    isCached(id).then(
+      (yes) => live && setCached((c) => ({ ...c, [id]: yes })),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [choice.modelId]);
   const busy = bakeoff.onDevice.status === 'running' || bakeoff.cloud.status === 'running';
   const current = bakeoff.rounds.find((r) => r.id === bakeoff.roundId);
   const resultsText = formatResults(bakeoff.rounds);
@@ -76,6 +110,12 @@ export function BakeoffScreen({ bakeoff, photoUrl, photoError, dispatch, onPhoto
             </option>
           ))}
         </select>
+        {choice.fellBack ? (
+          <p className="muted" data-testid="fallback-note" style={{ marginTop: 8 }}>
+            This browser can’t use WebGPU (the phone’s fast graphics feature), so the smaller {model.label} reader is
+            used instead.
+          </p>
+        ) : null}
         <p className="muted" data-testid="download-note" style={{ marginTop: 8 }}>
           {firstRun
             ? `First time only: a one-time download of about ${formatMb(model.approxDownloadMb)}. Use Wi-Fi. After that it's saved in this browser.`
@@ -302,7 +342,7 @@ function ReaderColumn({ slot, title, privacy, run, score, downloadMb, before, di
               return (
                 <li key={`${item.name}-${i}`} className="reader-item">
                   <span className="reader-item-name">
-                    {item.name}
+                    <span>{item.name}</span>
                     {item.amount ? <span className="muted"> · {item.amount}</span> : null}
                   </span>
                   <span className="tick-group">
