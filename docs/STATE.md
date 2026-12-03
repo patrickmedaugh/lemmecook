@@ -1,6 +1,6 @@
 # Project state
 
-phase: BUILD
+phase: QA
 running_since: 2026-12-03T11:05Z
 sprint: 0
 open_pr: none (PR #1 proposal merged)
