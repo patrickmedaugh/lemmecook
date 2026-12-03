@@ -284,6 +284,11 @@ p {
   background: var(--surface-2);
   color: var(--text);
 }
+.btn svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
 .btn:hover {
   border-color: var(--line);
 }
@@ -869,4 +874,9 @@ textarea.results {
   background: var(--surface);
   color: var(--text);
   font: 0.85rem ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.reader-col .btn {
+  padding: 8px 12px;
+  line-height: 1.2;
 }
