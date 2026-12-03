@@ -1,0 +1,11 @@
+{
+  "//": "Browser-only, bundled by Vite. A worker entry may need its own tsconfig with lib WebWorker.",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": []
+  },
+  "include": ["src/**/*.ts"]
+}

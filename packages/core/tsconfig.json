@@ -1,0 +1,11 @@
+{
+  "//": "Purity: lib ES2023 only (no DOM), types: [] (no Node). Relative imports need .js extensions (NodeNext) so the compiled output runs in Vercel functions.",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src/**/*.ts"]
+}
