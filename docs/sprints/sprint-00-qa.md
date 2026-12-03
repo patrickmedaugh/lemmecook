@@ -1,5 +1,9 @@
 # Sprint 0 — QA report
 
+> **Latest: Round 2 (commit `d69687a`) is at the bottom.** In short: B3 and B4 are fixed, and B1 and B2 are mostly fixed. S-00-4 #3 **still fails**, because a hyphen hides a food in the steps ("peanut-butter", "fish-sauce") and "whole milk" in the steps gets past dairy-free. That makes 19 pass, 1 fail, 2 blocked.
+
+## Round 1
+
 **Commit checked:** `783f92a` (branch `sprint-00`) · **Date:** 2026-12-03 · **QA:** qa agent (did not write this code)
 
 **Bottom line:** 19 of 22 criteria pass. Four of those (S-00-2 #1–2, S-00-3 #5, S-00-5 #1) were checked only with the built-in stand-in readers and recipe answers. **1 fails:** a recipe can still break your diet if the AI mentions an ingredient only in the steps and not in the ingredient list (bug B1). A few ingredients are also missing from our rule tables (bug B2). **2 are blocked**, not failed: the automatic photo scoring and the on-device pass mark. This session can't reach the photo sites, the model download site or Gemini, so the real on-device model and real Gemini get tested on your phone at the demo.
@@ -103,3 +107,62 @@ Typing "eg" offers "fresh pasta" because its alias is "egg pasta". It looks like
 - Real on-device model download size, speed and accuracy: huggingface.co blocked. Checked on your phone at the demo.
 - Real Gemini scan and recipe quality and speed: Gemini blocked. All AI tests use hand-written fixtures (`fixtures/ai/README.md`), none recorded from Gemini yet.
 - Vercel preview link and its passcode: deploy phase.
+
+---
+
+## Round 2 — after fixes `717f6d0` (B1, B2, B4) and `d69687a` (B3)
+
+**Commit checked:** `d69687a` · **Date:** 2026-12-03
+
+### Test runs
+| Check | Result | Evidence |
+|---|---|---|
+| Lint / typecheck | PASS | both exit 0 |
+| Unit tests | PASS, **2294 / 2294** (was 2194) | core 2152 (diets 1863, names 130, match 30…), ai 52, api 37, vision 33, web 20 |
+| Playwright | PASS, **52 / 52** | Not re-run locally. CI passed on this exact commit: `checks success`, `e2e success`, run 47104462578, log "52 passed (39.4s)", no flaky tests. |
+
+**Diet tables (must fail / must pass), round 2:** vegetarian 117/106 · vegan 197/108 · pescatarian 69/131 · gluten-free 71/109 · dairy-free 55/105 · nut-free 34/102 · peanut-free 9/110 · egg-free 27/102 · shellfish-free 22/115 · soy-free 22/102.
+
+### Re-checking the round 1 bugs
+| Bug | Status | Evidence |
+|---|---|---|
+| B1 steps / summary not checked | **Mostly fixed. Still open for hyphens and "whole milk" (B5, B6)** | My round 1 repro: "Savory Onion Rice" (fish sauce in a step) is now dropped for vegetarian, and "Quick Egg Rice" (soy sauce in a step) for gluten-free. 43 new hand-written cases: capitals ("Fish Sauce", "FISH SAUCE!"), plurals ("shrimps", "Chicken Breasts", "lardons"), punctuation (quotes, "(1 tbsp)", "beef/chicken stock", "pancetta (or bacon)", a line break, double space, non-breaking hyphen), "nam pla", "Parmigiano-Reggiano", summary-only fish sauce, "bacon fat", gelatine, cream, ghee, egg wash, almonds, peanuts, prawns, oyster sauce, tamari, tofu, honey. **All dropped.** Listed "vegetable stock" with a step saying "chicken stock" or "beef stock" is dropped; with "the stock" it is shown (correct). Normal recipes still show (pasta with garlic and tomatoes, coconut rice, "Fry the egg sunny side up" for vegetarian, nutmeg for nut-free). A step that adds something not on the list now counts as missing (nutmeg → "Missing 1"). |
+| B2 rule-table gaps | **Fixed** | kimchi is now rejected for shellfish-free and vegan; isinglass, carmine and bone char sugar are rejected; Worcestershire is rejected for soy-free; "anchovy-free caesar" is rejected for vegetarian; an unknown item is rejected for vegetarian. My 30+30+… probe list: **0 leaks** across 10 diets (was 6). All 4 unsafe fixture files × 10 diets through `writeRecipes`: 0 shown recipes break the diet (new `unsafe-steps-only.json`: vegetarian keeps 3 of 7, vegan 1 of 7). |
+| B3 picker cut off | **Fixed** | Options are now "LFM2.5-VL 1.6B · 1.2 GB" and similar. The selected text fits (scrollWidth = clientWidth, 320 px on the phone), and "Default, needs WebGPU" is on its own line (`sprint-00-qa/phone-r2-bakeoff.png`). New e2e test measures this. |
+| B4 "fresh pasta" for "eg" | **Fixed** | "eg" now suggests eggs, eggplant, egg yolks, egg whites, egg noodles, duck eggs. |
+
+### New bugs (round 2)
+**B5 — High (safety): a normal hyphen hides a food in the steps.** The steps check doesn't split on "-" (the non-breaking hyphen is handled; the plain keyboard one isn't). Each of these is **shown**, and grouped as "Make it now":
+- peanut-free: "Top with **peanut-butter** sauce."
+- nut-free: "Top with **pine-nuts**."
+- shellfish-free: "Add **shrimp-paste**."
+- vegetarian: "Splash in **fish-sauce**." / "Add **chicken-stock**."
+- gluten-free: "Add **soy-sauce**."
+
+Repro: `checkRecipe({id:'x', title:'X dish', timeMinutes:10, difficulty:'easy', servings:2, ingredients:[{name:'rice'},{name:'onion'}], steps:['Cook.','Top with peanut-butter sauce.'], tags:[]}, {diets:['peanut-free'], avoid:[]}).ok === true`. Expected false. Suggest treating "-" as a space in step text (and in ingredient names: worth one check), and adding these to `unsafe-steps-only.json`.
+
+**B6 — High (dairy allergy): a step names a dairy milk, but a non-dairy milk on the list "covers" it.** With "coconut milk" (or oat milk) on the recipe's ingredient list, the steps "Add **whole milk**." and "Add a splash of **cow's milk**." pass dairy-free. Repro: the same call with `ingredients:[{name:'rice'},{name:'coconut milk'}]`, `steps:['Cook.','Add whole milk.']`, `diets:['dairy-free']` gives `ok === true`.
+- *Your question (should "add the milk" pass when coconut milk is listed?):* **Yes, I think so.** "The milk" and a bare "milk" read as the listed coconut milk, and the developers' rule (a step can refer back to a listed item) is sensible. But a step that names a **specific different kind** ("whole milk", "cow's milk", "dairy milk", "skim milk") isn't a reference back, so it should be checked on its own and dropped.
+
+**B7 — Medium: foods the tables don't know are ignored in steps.** "Thicken with a **roux**" (flour and butter) passes gluten-free and is "Make it now". Unknown words in the ingredient list are hidden for any diet, but the same word in a step is skipped. That is probably right in general (steps are full of ordinary words), but "roux" and similar cooking bases (béchamel is already known) should go in the tables. Also low: "fishsauce" written as one word passes (an AI typo, unlikely).
+
+**Over-blocking (fine, noted):** "Do not add fish sauce; this is vegetarian." is dropped for vegetarian. That's on the safe side.
+
+**Observation (not a bug):** in test mode, **More ideas** for a vegetarian shows 4 recipes. The stand-in answer `fake-2.json` has 3 recipes with chicken, Parmesan or beef stock, and they are rightly dropped. Find recipes still shows 6. Real Gemini is told the diet, so this mainly affects the test data. Worth watching at the demo.
+
+### Walkthrough (phone 390×844, desktop 1280×800)
+- Bake-off picker reads in full at both sizes.
+- Diet labels now come from core ("Nut-free (tree nuts)").
+- A vegetarian search on the usual e2e list shows 6 recipes: omelette, egg fried rice and garlic butter pasta under Make it now, plus creamy tomato pasta, mac and cheese and shakshuka (`sprint-00-qa/phone-r2-veg-recipes.png`). More ideas shows 4 different ones.
+- Recipe detail fits with no sideways scroll. No page errors.
+
+### Revised verdicts (round 2)
+| Story | #1 | #2 | #3 | #4 | #5 |
+|---|---|---|---|---|---|
+| S-00-1 | PASS | PASS (locally; the real link is checked at deploy) | PASS | — | — |
+| S-00-2 | PASS (stand-in reader); real model BLOCKED | PASS (stand-in answers); real Gemini BLOCKED | PASS | **BLOCKED** | **BLOCKED** |
+| S-00-3 | PASS | PASS | PASS | PASS | PASS (stand-in readers) |
+| S-00-4 | PASS | PASS | **FAIL** (B5, B6) | PASS | — |
+| S-00-5 | PASS (stand-in answers) | PASS for the ingredient list; B5/B6 recipes also land wrongly in "Make it now" | PASS | PASS | PASS |
+
+**Total: 19 PASS, 1 FAIL (S-00-4 #3), 2 BLOCKED.** S-00-4 #3 can pass once B5 and B6 are fixed and covered by fixture tests. B7 should be fixed too, but on its own I wouldn't hold the sprint for it.
