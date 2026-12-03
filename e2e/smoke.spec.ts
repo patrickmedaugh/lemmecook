@@ -3,9 +3,9 @@ import { E2E_PASSCODE } from './env';
 
 test('app loads in fake-AI mode with the test hook', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'LemmeCook' })).toBeVisible();
+  await expect(page.getByText('LemmeCook', { exact: true })).toBeVisible();
   const state = await page.evaluate(() => window.__lemmecook?.getState());
-  expect(state).toEqual({ screen: 'home', fakeAi: true });
+  expect(state).toMatchObject({ screen: 'passcode', fakeAi: true, hasPasscode: false });
 });
 
 test('dev API enforces the passcode (S-00-1)', async ({ request }) => {
