@@ -1,0 +1,358 @@
+{
+  "recipes": [
+    {
+      "title": "Green Onion Omelette",
+      "summary": "Green Onion Omelette, made from what you have.",
+      "timeMinutes": 10,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "cheddar",
+          "quantity": "1/4 cup",
+          "optional": false
+        },
+        {
+          "name": "salt",
+          "quantity": "pinch",
+          "optional": false
+        },
+        {
+          "name": "olive oil",
+          "quantity": "1 tsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Cheesy Rice Bake",
+      "summary": "Cheesy Rice Bake, made from what you have.",
+      "timeMinutes": 35,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "cheddar",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "1/2 cup",
+          "optional": false
+        },
+        {
+          "name": "onions",
+          "quantity": "1",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Fried Rice",
+      "summary": "Fried Rice, made from what you have.",
+      "timeMinutes": 15,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "2 cups",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": "1 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Pasta with Peas",
+      "summary": "Pasta with Peas, made from what you have.",
+      "timeMinutes": 15,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "pasta",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "peas",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "cheddar",
+          "quantity": "1/2 cup",
+          "optional": false
+        },
+        {
+          "name": "black pepper",
+          "quantity": "to taste",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Onion Fritters",
+      "summary": "Onion Fritters, made from what you have.",
+      "timeMinutes": 25,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "onions",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "flour",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "cumin",
+          "quantity": "1 tsp",
+          "optional": false
+        },
+        {
+          "name": "chili flakes",
+          "quantity": "1/2 tsp",
+          "optional": false
+        },
+        {
+          "name": "cilantro",
+          "quantity": "garnish",
+          "optional": true
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Spinach Frittata",
+      "summary": "Spinach Frittata, made from what you have.",
+      "timeMinutes": 30,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "6",
+          "optional": false
+        },
+        {
+          "name": "spinach",
+          "quantity": "2 cups",
+          "optional": false
+        },
+        {
+          "name": "cheddar",
+          "quantity": "1/2 cup",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "1/4 cup",
+          "optional": false
+        },
+        {
+          "name": "onions",
+          "quantity": "1",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Mushroom Risotto",
+      "summary": "Mushroom Risotto, made from what you have.",
+      "timeMinutes": 40,
+      "difficulty": "medium",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "arborio rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "mushrooms",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": "1 litre",
+          "optional": false
+        },
+        {
+          "name": "onions",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "butter",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "white wine",
+          "quantity": "1/2 cup",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Simple Pancakes",
+      "summary": "Simple Pancakes, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "flour",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "sugar",
+          "quantity": "1 tbsp",
+          "optional": false
+        },
+        {
+          "name": "baking powder",
+          "quantity": "2 tsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    }
+  ]
+}

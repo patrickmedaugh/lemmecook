@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "name": "eggs",
+      "amount": "6",
+      "confidence": 0.96
+    },
+    {
+      "name": "milk",
+      "amount": "half a carton",
+      "confidence": 0.93
+    },
+    {
+      "name": "cheddar",
+      "confidence": 0.88
+    },
+    {
+      "name": "butter",
+      "confidence": 0.9
+    },
+    {
+      "name": "tomatoes",
+      "amount": "4",
+      "confidence": 0.85
+    },
+    {
+      "name": "green onions",
+      "amount": "1 bunch",
+      "confidence": 0.72
+    },
+    {
+      "name": "plain yogurt",
+      "confidence": 0.55
+    },
+    {
+      "name": "lemons",
+      "amount": "2",
+      "confidence": 0.81
+    },
+    {
+      "name": "spinach",
+      "confidence": 0.45
+    }
+  ]
+}

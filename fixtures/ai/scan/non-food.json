@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "name": "person",
+      "confidence": 0.99
+    },
+    {
+      "name": "fridge shelf",
+      "confidence": 0.97
+    },
+    {
+      "name": "dish soap",
+      "confidence": 0.8
+    },
+    {
+      "name": "empty jar",
+      "confidence": 0.7
+    },
+    {
+      "name": "orange juice",
+      "amount": "1 carton",
+      "confidence": 0.9
+    },
+    {
+      "name": "jar of pickles",
+      "confidence": 0.75
+    }
+  ]
+}

@@ -30,6 +30,7 @@ export {
   PLAIN_LIST_CONFIDENCE,
   parseIngredientList,
   needsCheck,
+  isNonFood,
   detectedToIngredients,
   mergeIngredients,
   validateDetectedItems,

@@ -1,0 +1,4 @@
+Here is what I can see:
+```json
+{"items": [{"name": "Scallions", "confidence": 0.8}, {"name": "courgette", "amount": "2", "confidence": 0.7}]}
+```

@@ -1,7 +1,7 @@
 // The editable ingredient list (S-00-3): parsing typed/pasted text, turning
 // photo-reader output into list items, and validating reader output. Pure.
 import { isKnownPhrase, normalizeName } from './names.js';
-import { cleanName } from './text.js';
+import { cleanName, singularizeWord } from './text.js';
 import { LOW_CONFIDENCE, type DetectedIngredient, type Ingredient, type IngredientSource } from './types.js';
 
 /** Label the UI shows next to unsure photo items. */
@@ -143,6 +143,31 @@ export function mergeIngredients(list: readonly Ingredient[], incoming: readonly
 export const DETECTED_LIMITS = { maxItems: 60, nameMax: 60, amountMax: 40 } as const;
 
 /**
+ * Things photo readers sometimes list that are not food. Readers are asked
+ * for food only; this is the backstop (whole names only, after cleaning).
+ */
+const NON_FOOD = new Set([
+  'person', 'people', 'man', 'woman', 'child', 'baby', 'hand', 'face', 'cat', 'dog', 'pet',
+  'shelf', 'shelve', 'fridge', 'refrigerator', 'freezer', 'door', 'drawer', 'light', 'wall', 'window',
+  'counter', 'countertop', 'table', 'cupboard', 'cabinet', 'pantry',
+  'plate', 'bowl', 'cup', 'mug', 'glass', 'jar', 'container', 'box', 'bag', 'bottle', 'can', 'tin', 'carton',
+  'tray', 'lid', 'pot', 'pan', 'knife', 'fork', 'spoon', 'chopstick', 'cutting board', 'chopping board',
+  'label', 'sticker', 'magnet', 'phone', 'paper', 'paper towel', 'towel', 'napkin', 'foil', 'aluminum foil',
+  'plastic wrap', 'cling film', 'plastic bag', 'tupperware', 'soap', 'dish soap', 'detergent', 'bleach',
+  'cleaning spray', 'cleaner', 'medicine', 'pill', 'battery', 'ice pack', 'water filter', 'filter', 'candle',
+]);
+
+/** True for obvious non-food a reader might list ("shelf", "person", "dish soap"). */
+export function isNonFood(name: string): boolean {
+  const words = cleanName(name)
+    .split(' ')
+    .filter((w) => w && !/^(a|an|the|of|empty|some|plastic|glass|metal|white|clear|small|large)$/.test(w))
+    .map(singularizeWord);
+  if (words.length === 0) return true;
+  return NON_FOOD.has(words.join(' ')) || words.every((w) => NON_FOOD.has(w));
+}
+
+/**
  * Validate a photo reader's parsed output — the same rules for the cloud and
  * on-device readers. Accepts `{items: [...]}` or a bare array. Returns
  * undefined if the shape is wrong (caller retries once), otherwise the valid
@@ -163,6 +188,7 @@ export function validateDetectedItems(value: unknown): DetectedIngredient[] | un
     if (typeof r.name !== 'string') continue;
     const name = r.name.replace(/\s+/g, ' ').trim();
     if (!name || name.length > DETECTED_LIMITS.nameMax || !/[a-z]/i.test(name)) continue;
+    if (isNonFood(name)) continue;
     if (typeof r.confidence !== 'number' || !Number.isFinite(r.confidence)) continue;
     if (r.confidence < 0 || r.confidence > 1) continue;
     const item: DetectedIngredient = { name, confidence: r.confidence };

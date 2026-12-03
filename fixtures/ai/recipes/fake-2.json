@@ -1,0 +1,350 @@
+{
+  "recipes": [
+    {
+      "title": "Soft Scrambled Eggs with Green Onions",
+      "summary": "Soft Scrambled Eggs with Green Onions, made from what you have.",
+      "timeMinutes": 10,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "4",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "butter",
+          "quantity": "1 tbsp",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "salt",
+          "quantity": "pinch",
+          "optional": false
+        },
+        {
+          "name": "pepper",
+          "quantity": "pinch",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Beat eggs with milk and salt.",
+        "Melt butter over low heat.",
+        "Stir the eggs slowly until just set.",
+        "Top with green onions and pepper."
+      ],
+      "tags": [
+        "breakfast",
+        "quick"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Buttery Tomato Rice",
+      "summary": "Buttery Tomato Rice, made from what you have.",
+      "timeMinutes": 30,
+      "difficulty": "easy",
+      "servings": 3,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "tomatoes",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "onion",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves",
+          "optional": false
+        },
+        {
+          "name": "butter",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "water",
+          "quantity": "2 cups",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Soften onion and garlic in butter.",
+        "Add chopped tomatoes and rice.",
+        "Add water, cover and simmer 18 minutes."
+      ],
+      "tags": [
+        "side"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Chicken and Broccoli Stir-Fry",
+      "summary": "Chicken and Broccoli Stir-Fry, made from what you have.",
+      "timeMinutes": 25,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "chicken breast",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "3 tbsp",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "broccoli",
+          "quantity": "1 head",
+          "optional": false
+        },
+        {
+          "name": "rice",
+          "quantity": "to serve",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Slice and brown the chicken.",
+        "Add broccoli and garlic and stir-fry 4 minutes.",
+        "Add soy sauce and green onions.",
+        "Serve over rice."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": [
+        "broccoli"
+      ]
+    },
+    {
+      "title": "Spaghetti Aglio e Olio",
+      "summary": "Spaghetti Aglio e Olio, made from what you have.",
+      "timeMinutes": 15,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "spaghetti",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "4 cloves",
+          "optional": false
+        },
+        {
+          "name": "olive oil",
+          "quantity": "1/4 cup",
+          "optional": false
+        },
+        {
+          "name": "chili flakes",
+          "quantity": "1/2 tsp",
+          "optional": false
+        },
+        {
+          "name": "parsley",
+          "quantity": "a handful",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Boil the spaghetti.",
+        "Gently fry sliced garlic and chili in olive oil.",
+        "Toss with pasta, pasta water and parsley."
+      ],
+      "tags": [
+        "quick"
+      ],
+      "missing": [
+        "chili flakes",
+        "parsley"
+      ]
+    },
+    {
+      "title": "Cheesy Baked Rice with Spinach",
+      "summary": "Cheesy Baked Rice with Spinach, made from what you have.",
+      "timeMinutes": 35,
+      "difficulty": "easy",
+      "servings": 3,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup cooked",
+          "optional": false
+        },
+        {
+          "name": "cheese",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "1/2 cup",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "onion",
+          "quantity": "1/2",
+          "optional": false
+        },
+        {
+          "name": "spinach",
+          "quantity": "2 handfuls",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Mix rice, eggs, milk and half the cheese.",
+        "Stir in wilted spinach and onion.",
+        "Top with the rest of the cheese and bake 20 minutes."
+      ],
+      "tags": [
+        "comfort"
+      ],
+      "missing": [
+        "spinach"
+      ]
+    },
+    {
+      "title": "Chicken Parmesan Pasta",
+      "summary": "Chicken Parmesan Pasta, made from what you have.",
+      "timeMinutes": 35,
+      "difficulty": "medium",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "chicken",
+          "quantity": "2 breasts",
+          "optional": false
+        },
+        {
+          "name": "pasta",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "tomatoes",
+          "quantity": "4",
+          "optional": false
+        },
+        {
+          "name": "parmesan",
+          "quantity": "1/2 cup",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves",
+          "optional": false
+        },
+        {
+          "name": "basil",
+          "quantity": "a few leaves",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Cook the pasta.",
+        "Brown the chicken and set aside.",
+        "Simmer tomatoes and garlic into a sauce.",
+        "Toss everything with parmesan and basil."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": [
+        "basil"
+      ]
+    },
+    {
+      "title": "French Onion Soup",
+      "summary": "French Onion Soup, made from what you have.",
+      "timeMinutes": 70,
+      "difficulty": "medium",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "onion",
+          "quantity": "4",
+          "optional": false
+        },
+        {
+          "name": "butter",
+          "quantity": "3 tbsp",
+          "optional": false
+        },
+        {
+          "name": "beef stock",
+          "quantity": "1 litre",
+          "optional": false
+        },
+        {
+          "name": "baguette",
+          "quantity": "4 slices",
+          "optional": false
+        },
+        {
+          "name": "gruyere",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "thyme",
+          "quantity": "2 sprigs",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Slowly caramelise the onions in butter for 40 minutes.",
+        "Add stock and thyme and simmer.",
+        "Top with toasted bread and cheese and grill."
+      ],
+      "tags": [
+        "comfort"
+      ],
+      "missing": [
+        "baguette"
+      ]
+    }
+  ]
+}

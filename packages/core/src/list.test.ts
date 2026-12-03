@@ -6,6 +6,7 @@ import {
   PLAIN_LIST_CONFIDENCE,
   detectedToIngredients,
   extractJson,
+  isNonFood,
   mergeIngredients,
   needsCheck,
   normalizeName,
@@ -174,6 +175,26 @@ describe('validateDetectedItems (shared by both readers)', () => {
   it('caps at 60 items', () => {
     const many = Array.from({ length: 80 }, (_, i) => ({ name: `food${String.fromCharCode(97 + (i % 26))}${i}`, confidence: 0.9 }));
     expect(validateDetectedItems({ items: many })).toHaveLength(60);
+  });
+});
+
+describe('non-food backstop', () => {
+  it.each(['person', 'People', 'shelf', 'shelves', 'fridge door', 'an empty jar', 'plastic containers', 'dish soap', 'paper towels', 'cat', 'bottles'])(
+    '%s is not food',
+    (name) => {
+      expect(isNonFood(name)).toBe(true);
+    },
+  );
+  it.each(['eggs', 'jar of pickles', 'canned tomatoes', 'milk', 'bottle of ketchup', 'cup cakes', 'glass noodles', 'sponge cake', 'cabbage'])(
+    '%s is food',
+    (name) => {
+      expect(isNonFood(name)).toBe(false);
+    },
+  );
+  it('validateDetectedItems drops non-food', () => {
+    expect(
+      validateDetectedItems({ items: [{ name: 'person', confidence: 0.99 }, { name: 'shelf', confidence: 0.9 }, { name: 'eggs', confidence: 0.9 }] }),
+    ).toEqual([{ name: 'eggs', confidence: 0.9 }]);
   });
 });
 
