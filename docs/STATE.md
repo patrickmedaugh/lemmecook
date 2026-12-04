@@ -1,6 +1,7 @@
 # Project state
 
 phase: AWAITING_REVIEW
+running_since: 2026-12-04T00:15Z
 sprint: 0
 open_pr: #2 Sprint 00 demo — ready for you to try (branch sprint-00, label sprint-demo)
 preview: https://lemmecook-git-sprint-00-patrickmedaughs-projects.vercel.app (Vercel status: Ready; the team's session can't open vercel.app pages, so the owner's first visit is the first real load)
