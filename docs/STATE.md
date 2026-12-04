@@ -1,9 +1,8 @@
 # Project state
 
-phase: PROPOSE
-running_since: 2026-12-04T00:15Z
+phase: AWAITING_APPROVAL
 sprint: 1
-open_pr: none (PR #2 Sprint 0 demo merged)
+open_pr: #3 Sprint 01 proposal — please review (branch sprint-01-proposal, label sprint-proposal)
 last_owner_activity: 2026-12-04 00:14 UTC — owner commented "Approved" on the Sprint 0 demo PR #2 (no per-story notes, questions unanswered → recommended options, see DECISIONS.md).
 
 ## Accepted stories
