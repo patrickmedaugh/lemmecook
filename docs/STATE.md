@@ -1,7 +1,7 @@
 # Project state
 
 phase: PROPOSE
-running_since: 
+running_since: 2026-12-04T00:15Z
 sprint: 1
 open_pr: none (PR #2 Sprint 0 demo merged)
 last_owner_activity: 2026-12-04 00:14 UTC — owner commented "Approved" on the Sprint 0 demo PR #2 (no per-story notes, questions unanswered → recommended options, see DECISIONS.md).
