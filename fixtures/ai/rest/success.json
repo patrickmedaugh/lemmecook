@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\"items\": [{\"name\": \"eggs\", \"confidence\": 0.9}]}"
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 1500,
+    "candidatesTokenCount": 20,
+    "totalTokenCount": 1520
+  },
+  "modelVersion": "gemini-2.5-flash"
+}

@@ -1,0 +1,245 @@
+{
+  "recipes": [
+    {
+      "title": "Gluten-Free Fried Rice",
+      "summary": "Gluten-Free Fried Rice, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "2 cups",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "2 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "gluten-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Gluten-Free Pancakes",
+      "summary": "Gluten-Free Pancakes, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "flour",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "1",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "gluten-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Cheesy Rice Bake",
+      "summary": "Cheesy Rice Bake, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "cheddar",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "stock cubes",
+          "quantity": "1",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "gluten-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Teriyaki Eggs",
+      "summary": "Teriyaki Eggs, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "4",
+          "optional": false
+        },
+        {
+          "name": "teriyaki sauce",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "gluten-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Overnight Oats",
+      "summary": "Overnight Oats, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "oats",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "1 cup",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "gluten-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Safe Fried Rice",
+      "summary": "Safe Fried Rice, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "2 cups",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "gluten-free tamari",
+          "quantity": "2 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "gluten-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Green Onion Omelette",
+      "summary": "Green Onion Omelette, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "2 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "gluten-free"
+      ],
+      "missing": []
+    }
+  ]
+}

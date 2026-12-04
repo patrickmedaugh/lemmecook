@@ -13,7 +13,9 @@ How well each ingredient reader does on real-looking fridge and pantry photos. F
 Found ≥ 85% · Wrong ≤ 15% · Speed < 20 s on the owner's phone · Download ≤ 1.5 GB
 
 ## Labelled test set
-`fixtures/vision/` — each photo with `*.labels.json` (correct item list) and its source/licence. Free-to-use images only; the owner's own photos are scored on their phone and never committed.
+`fixtures/vision/` — each photo with `*.labels.json` (correct item list) and its source/licence. Free-to-use images only; the owner's own photos are scored on their phone and never committed. Scored with `node packages/vision/scripts/bakeoff.ts` (see `fixtures/vision/README.md`).
+
+**Status 2026-12-03: no automatic scores yet (blocked).** The team's computer can't reach the free photo sites (so there's no labelled photo set yet), the site the on-device models download from, or Gemini. (The code library the on-device reader needs is now installed and built into the app — 2026-12-03.) The scoring tool is built and tested, and nothing here is guessed. Your own results from the Bake-off screen on your phone don't depend on any of this.
 
 ## Results
 | Date | Reader (model) | Photos | Found | Wrong | Speed | Download | Notes |

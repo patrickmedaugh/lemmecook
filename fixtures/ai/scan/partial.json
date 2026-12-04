@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "name": "eggs",
+      "confidence": 0.95
+    },
+    {
+      "name": "",
+      "confidence": 0.9
+    },
+    {
+      "name": "milk"
+    },
+    {
+      "name": "carrots",
+      "confidence": "high"
+    },
+    {
+      "name": "butter",
+      "confidence": 1.7
+    },
+    {
+      "name": "apples",
+      "amount": "3",
+      "confidence": 0.8
+    },
+    "cheese",
+    {
+      "name": "Eggs",
+      "confidence": 0.5
+    }
+  ]
+}

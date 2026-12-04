@@ -1,0 +1,138 @@
+{
+  "recipes": [
+    {
+      "title": "Green Onion Omelette",
+      "summary": "Green Onion Omelette, made from what you have.",
+      "timeMinutes": 10,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "2",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Mystery Dish",
+      "timeMinutes": "twenty",
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Cook."
+      ],
+      "tags": [],
+      "missing": []
+    },
+    {
+      "title": "",
+      "summary": "No title",
+      "timeMinutes": 10,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Cook."
+      ],
+      "tags": [],
+      "missing": []
+    },
+    {
+      "title": "Endless Stew",
+      "summary": "",
+      "timeMinutes": 900,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "onions",
+          "quantity": "2",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Cook."
+      ],
+      "tags": [],
+      "missing": []
+    },
+    {
+      "title": "No Steps Rice",
+      "summary": "",
+      "timeMinutes": 10,
+      "difficulty": "impossible",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        }
+      ],
+      "steps": [],
+      "tags": [],
+      "missing": []
+    },
+    {
+      "title": "Cheesy Rice Bake",
+      "summary": "Cheesy Rice Bake, made from what you have.",
+      "timeMinutes": 35,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "cheddar",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    }
+  ]
+}

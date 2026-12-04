@@ -1,0 +1,11 @@
+{
+  "recipes": [
+    {
+      "title": "Broken",
+      "timeMinutes": -1
+    },
+    {
+      "name": "Also broken"
+    }
+  ]
+}

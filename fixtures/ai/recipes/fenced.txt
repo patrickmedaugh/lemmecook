@@ -1,0 +1,3 @@
+```json
+{"recipes": [{"title": "Green Onion Omelette", "summary": "Green Onion Omelette, made from what you have.", "timeMinutes": 10, "difficulty": "easy", "servings": 2, "ingredients": [{"name": "eggs", "quantity": "3", "optional": false}, {"name": "scallions", "quantity": "2", "optional": false}], "steps": ["Prepare the ingredients.", "Cook everything together.", "Season to taste and serve."], "tags": ["weeknight"], "missing": []}]}
+```

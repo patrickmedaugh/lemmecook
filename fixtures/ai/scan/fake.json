@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "name": "eggs",
+      "amount": "6",
+      "confidence": 0.95
+    },
+    {
+      "name": "milk",
+      "amount": "1 carton",
+      "confidence": 0.92
+    },
+    {
+      "name": "cheddar",
+      "confidence": 0.86
+    },
+    {
+      "name": "green onions",
+      "amount": "1 bunch",
+      "confidence": 0.78
+    },
+    {
+      "name": "tomatoes",
+      "amount": "3",
+      "confidence": 0.83
+    },
+    {
+      "name": "lemons",
+      "amount": "2",
+      "confidence": 0.74
+    },
+    {
+      "name": "plain yogurt",
+      "confidence": 0.52
+    }
+  ]
+}

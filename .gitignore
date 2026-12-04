@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.vercel/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Secrets: never commit keys or env files
+.env
+.env.*
+!.env.example
+
+# Photos: never commit user photos (rule 7). Labelled CC0 fixtures live in
+# fixtures/vision/ with their source noted; anything else is ignored.
+uploads/
+**/uploads/**
+fixtures/vision/private/
+*.heic
+*.HEIC
+
+.DS_Store
+*.log

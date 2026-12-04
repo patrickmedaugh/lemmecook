@@ -1,0 +1,507 @@
+{
+  "recipes": [
+    {
+      "title": "Egg Fried Rice",
+      "summary": "Egg Fried Rice, made from what you have.",
+      "timeMinutes": 15,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "2 cups cooked",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves",
+          "optional": false
+        },
+        {
+          "name": "vegetable oil",
+          "quantity": "1 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Heat the oil in a large pan or wok.",
+        "Fry the garlic for 30 seconds.",
+        "Add the rice and stir-fry for 3 minutes.",
+        "Push the rice aside, scramble the eggs, then mix them in.",
+        "Add soy sauce and green onions and serve."
+      ],
+      "tags": [
+        "weeknight",
+        "quick"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Garlic Butter Pasta",
+      "summary": "Garlic Butter Pasta, made from what you have.",
+      "timeMinutes": 15,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "pasta",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "butter",
+          "quantity": "3 tbsp",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "3 cloves",
+          "optional": false
+        },
+        {
+          "name": "cheese",
+          "quantity": "1/2 cup grated",
+          "optional": false
+        },
+        {
+          "name": "black pepper",
+          "quantity": "to taste",
+          "optional": false
+        },
+        {
+          "name": "salt",
+          "quantity": "to taste",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Boil the pasta in salted water.",
+        "Melt the butter and gently cook the garlic.",
+        "Toss the drained pasta with the garlic butter and cheese.",
+        "Season with pepper."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Tomato and Onion Omelette",
+      "summary": "Tomato and Onion Omelette, made from what you have.",
+      "timeMinutes": 12,
+      "difficulty": "easy",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "tomatoes",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "onion",
+          "quantity": "1/2",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "cheese",
+          "quantity": "1/4 cup",
+          "optional": false
+        },
+        {
+          "name": "butter",
+          "quantity": "1 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Beat the eggs with the milk.",
+        "Soften the onion and tomato in butter.",
+        "Pour in the eggs and cook gently.",
+        "Add cheese, fold and serve."
+      ],
+      "tags": [
+        "breakfast",
+        "quick"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Creamy Tomato Pasta",
+      "summary": "Creamy Tomato Pasta, made from what you have.",
+      "timeMinutes": 25,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "pasta",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "tomatoes",
+          "quantity": "4",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves",
+          "optional": false
+        },
+        {
+          "name": "onion",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "heavy cream",
+          "quantity": "1/2 cup",
+          "optional": false
+        },
+        {
+          "name": "cheese",
+          "quantity": "to serve",
+          "optional": true
+        }
+      ],
+      "steps": [
+        "Boil the pasta.",
+        "Cook onion and garlic, add chopped tomatoes and simmer 10 minutes.",
+        "Stir in the cream.",
+        "Toss with pasta and top with cheese."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": [
+        "heavy cream"
+      ]
+    },
+    {
+      "title": "Honey Garlic Chicken",
+      "summary": "Honey Garlic Chicken, made from what you have.",
+      "timeMinutes": 30,
+      "difficulty": "medium",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "chicken thighs",
+          "quantity": "4",
+          "optional": false
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "3 tbsp",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "3 cloves",
+          "optional": false
+        },
+        {
+          "name": "honey",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "rice",
+          "quantity": "to serve",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "2",
+          "optional": true
+        }
+      ],
+      "steps": [
+        "Brown the chicken in a pan.",
+        "Mix soy sauce, garlic and honey.",
+        "Pour over the chicken and simmer until sticky and cooked through.",
+        "Serve with rice and green onions."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": [
+        "honey"
+      ]
+    },
+    {
+      "title": "Stovetop Mac and Cheese",
+      "summary": "Stovetop Mac and Cheese, made from what you have.",
+      "timeMinutes": 25,
+      "difficulty": "easy",
+      "servings": 3,
+      "ingredients": [
+        {
+          "name": "macaroni",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "cheddar",
+          "quantity": "1 1/2 cups grated",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "1 1/2 cups",
+          "optional": false
+        },
+        {
+          "name": "butter",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "flour",
+          "quantity": "2 tbsp",
+          "optional": false
+        },
+        {
+          "name": "mustard",
+          "quantity": "1 tsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Boil the macaroni.",
+        "Melt butter, stir in flour, then whisk in milk until thick.",
+        "Stir in cheese and mustard.",
+        "Mix with the macaroni."
+      ],
+      "tags": [
+        "comfort"
+      ],
+      "missing": [
+        "mustard"
+      ]
+    },
+    {
+      "title": "Chicken and Rice Soup",
+      "summary": "Chicken and Rice Soup, made from what you have.",
+      "timeMinutes": 40,
+      "difficulty": "easy",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "chicken",
+          "quantity": "2 breasts",
+          "optional": false
+        },
+        {
+          "name": "rice",
+          "quantity": "1/2 cup",
+          "optional": false
+        },
+        {
+          "name": "onion",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves",
+          "optional": false
+        },
+        {
+          "name": "carrots",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "chicken stock",
+          "quantity": "1 litre",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Soften onion, garlic and carrots.",
+        "Add stock and chicken and simmer 20 minutes.",
+        "Shred the chicken, add rice and cook until tender."
+      ],
+      "tags": [
+        "comfort"
+      ],
+      "missing": [
+        "carrots",
+        "chicken stock"
+      ]
+    },
+    {
+      "title": "Shakshuka",
+      "summary": "Shakshuka, made from what you have.",
+      "timeMinutes": 30,
+      "difficulty": "medium",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "4",
+          "optional": false
+        },
+        {
+          "name": "tomatoes",
+          "quantity": "6",
+          "optional": false
+        },
+        {
+          "name": "onion",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves",
+          "optional": false
+        },
+        {
+          "name": "bell pepper",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "cumin",
+          "quantity": "1 tsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Soften the onion, pepper and garlic.",
+        "Add cumin and chopped tomatoes and simmer 10 minutes.",
+        "Make wells and crack in the eggs.",
+        "Cover and cook until the eggs are set."
+      ],
+      "tags": [
+        "brunch"
+      ],
+      "missing": [
+        "bell pepper",
+        "cumin"
+      ]
+    },
+    {
+      "title": "Caesar-Style Pasta Salad",
+      "summary": "Caesar-Style Pasta Salad, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "pasta",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "cheese",
+          "quantity": "1/2 cup",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "garlic",
+          "quantity": "1 clove",
+          "optional": false
+        },
+        {
+          "name": "worcestershire sauce",
+          "quantity": "1 tsp",
+          "optional": false
+        },
+        {
+          "name": "lemon",
+          "quantity": "1",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Boil and cool the pasta.",
+        "Whisk egg yolk, garlic, lemon juice and Worcestershire into a dressing.",
+        "Toss pasta with dressing and cheese."
+      ],
+      "tags": [
+        "lunch"
+      ],
+      "missing": [
+        "worcestershire sauce",
+        "lemon"
+      ]
+    },
+    {
+      "title": "Vanilla Panna Cotta",
+      "summary": "Vanilla Panna Cotta, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "medium",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "milk",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "heavy cream",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "sugar",
+          "quantity": "1/4 cup",
+          "optional": false
+        },
+        {
+          "name": "gelatin",
+          "quantity": "2 tsp",
+          "optional": false
+        },
+        {
+          "name": "vanilla extract",
+          "quantity": "1 tsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Bloom the gelatin in cold milk.",
+        "Warm the cream with sugar and vanilla.",
+        "Stir in the gelatin until dissolved.",
+        "Pour into cups and chill 4 hours."
+      ],
+      "tags": [
+        "dessert"
+      ],
+      "missing": [
+        "heavy cream"
+      ]
+    }
+  ]
+}

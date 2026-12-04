@@ -1,0 +1,23 @@
+{
+  "name": "@lemmecook/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:fake": "VITE_FAKE_AI=1 LEMMECOOK_FAKE_AI=1 APP_PASSCODE=${APP_PASSCODE:-dev} vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lemmecook/core": "*",
+    "@lemmecook/vision": "*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1"
+  }
+}

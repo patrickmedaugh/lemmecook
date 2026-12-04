@@ -30,3 +30,9 @@ Lessons carried over from Overclock, Sweet AI and Tonnetz, where repeating the f
 - Run `npm ci` only if `node_modules` is missing or `package-lock.json` changed.
 
 None of this loosens what a test checks or skips a test. Never fake a pass.
+
+## 6. Commands
+- `npm run lint` · `npm run typecheck` · `npm test` (all unit tests; one package: `npx vitest run --project core|ai|vision|api|web`)
+- `npm run test:e2e -- e2e/<file>.spec.ts --project=phone` — one spec, one size (starts the fake-AI dev server on port 5174)
+- `npm run dev:fake` — run the app locally in fake-AI mode (passcode `dev`)
+- `npm run build` — what Vercel runs

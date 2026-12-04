@@ -1,0 +1,14 @@
+{
+  "name": "@lemmecook/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure food logic: ingredients, synonyms, staples, dietary rule tables, recipe matching. No network, DOM, timers or Math.random.",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  }
+}

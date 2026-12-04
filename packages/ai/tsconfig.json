@@ -1,0 +1,11 @@
+{
+  "//": "Server-side (Node 22 on Vercel). No DOM lib. Relative imports need .js extensions (NodeNext).",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2023"],
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"]
+}

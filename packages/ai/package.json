@@ -1,0 +1,17 @@
+{
+  "name": "@lemmecook/ai",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Server-side only: Gemini free-tier client, prompts, JSON schemas, response validation. Never imported by the browser.",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@lemmecook/core": "*"
+  }
+}

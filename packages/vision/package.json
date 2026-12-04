@@ -1,0 +1,22 @@
+{
+  "name": "@lemmecook/vision",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "On-device ingredient reader: a small vision-language model run in the browser with Transformers.js inside a Web Worker. Browser-only; consumed from source by Vite.",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@lemmecook/core": "*",
+    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0"
+  },
+  "scripts": {
+    "bakeoff": "node scripts/bakeoff.ts"
+  }
+}

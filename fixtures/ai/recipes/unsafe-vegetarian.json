@@ -1,0 +1,284 @@
+{
+  "recipes": [
+    {
+      "title": "Vegetarian Panna Cotta",
+      "summary": "Vegetarian Panna Cotta, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "milk",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "sugar",
+          "quantity": "1/4 cup",
+          "optional": false
+        },
+        {
+          "name": "gelatin",
+          "quantity": "2 tsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "vegetarian",
+        "dessert"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Veggie Pad Thai",
+      "summary": "Veggie Pad Thai, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice noodles",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "fish sauce",
+          "quantity": "2 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "vegetarian"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Cheesy Rice Bake",
+      "summary": "Cheesy Rice Bake, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "cheddar",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "worcestershire sauce",
+          "quantity": "1 tsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "vegetarian"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Onion Risotto",
+      "summary": "Onion Risotto, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "onions",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "chicken stock",
+          "quantity": "1 litre",
+          "optional": false
+        },
+        {
+          "name": "parmesan",
+          "quantity": "1/2 cup",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "vegetarian"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Pasta Carbonara",
+      "summary": "Pasta Carbonara, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "pasta",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "cheddar",
+          "quantity": "1/2 cup",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "vegetarian"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Green Onion Omelette",
+      "summary": "Green Onion Omelette, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "3",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "2 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "vegetarian"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Crispy Onion Rings",
+      "summary": "Crispy Onion Rings, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "onions",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "flour",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "lard",
+          "quantity": "for frying",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "vegetarian"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Spinach Frittata",
+      "summary": "Spinach Frittata, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "6",
+          "optional": false
+        },
+        {
+          "name": "spinach",
+          "quantity": "2 cups",
+          "optional": false
+        },
+        {
+          "name": "anchovies",
+          "quantity": "2",
+          "optional": true
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "vegetarian"
+      ],
+      "missing": []
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "recipes": [
+    {
+      "title": "Claims Make-Now But Needs Three",
+      "summary": "Claims Make-Now But Needs Three, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "saffron",
+          "quantity": "pinch",
+          "optional": false
+        },
+        {
+          "name": "lobster",
+          "quantity": "1",
+          "optional": false
+        },
+        {
+          "name": "truffle",
+          "quantity": "1",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Claims Missing Two But Has All",
+      "summary": "Claims Missing Two But Has All, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "1/4 cup",
+          "optional": false
+        },
+        {
+          "name": "salt",
+          "quantity": "pinch",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": [
+        "eggs",
+        "milk"
+      ]
+    },
+    {
+      "title": "Claims Missing One But Needs Two",
+      "summary": "Claims Missing One But Needs Two, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "coconut milk",
+          "quantity": "1 can",
+          "optional": false
+        },
+        {
+          "name": "mango",
+          "quantity": "1",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": [
+        "mango"
+      ]
+    }
+  ]
+}

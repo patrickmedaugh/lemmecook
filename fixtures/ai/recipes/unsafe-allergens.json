@@ -1,0 +1,215 @@
+{
+  "recipes": [
+    {
+      "title": "Protein Pancakes",
+      "summary": "Protein Pancakes, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "2",
+          "optional": false
+        },
+        {
+          "name": "whey protein",
+          "quantity": "1 scoop",
+          "optional": false
+        },
+        {
+          "name": "milk",
+          "quantity": "1/2 cup",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "dairy-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Pesto Rice",
+      "summary": "Pesto Rice, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "pesto",
+          "quantity": "3 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "nut-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Egg-Free Potato Salad",
+      "summary": "Egg-Free Potato Salad, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "potatoes",
+          "quantity": "4",
+          "optional": false
+        },
+        {
+          "name": "mayonnaise",
+          "quantity": "1/4 cup",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "2",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "egg-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Thai Rice",
+      "summary": "Thai Rice, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "shrimp paste",
+          "quantity": "1 tsp",
+          "optional": false
+        },
+        {
+          "name": "green onions",
+          "quantity": "2",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "shellfish-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Satay Noodles",
+      "summary": "Satay Noodles, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice noodles",
+          "quantity": "200 g",
+          "optional": false
+        },
+        {
+          "name": "peanut butter",
+          "quantity": "2 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "peanut-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Miso Rice",
+      "summary": "Miso Rice, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "miso",
+          "quantity": "1 tbsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "soy-free"
+      ],
+      "missing": []
+    },
+    {
+      "title": "Mystery Bowl",
+      "summary": "Mystery Bowl, made from what you have.",
+      "timeMinutes": 20,
+      "difficulty": "easy",
+      "servings": 2,
+      "ingredients": [
+        {
+          "name": "rice",
+          "quantity": "1 cup",
+          "optional": false
+        },
+        {
+          "name": "house seasoning blend",
+          "quantity": "1 tsp",
+          "optional": false
+        }
+      ],
+      "steps": [
+        "Prepare the ingredients.",
+        "Cook everything together.",
+        "Season to taste and serve."
+      ],
+      "tags": [
+        "weeknight"
+      ],
+      "missing": []
+    }
+  ]
+}
