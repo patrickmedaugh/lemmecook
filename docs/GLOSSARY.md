@@ -20,4 +20,11 @@
 - **Passed QA vs. accepted** — "passed QA" means our independent tester checked every promise in the story; "accepted" means you tried it and said yes. Only you can accept.
 - **Carried over** — a story that isn't finished this sprint and goes back to the top of the list for the next one.
 - **Over-blocking** — when a safety check hides a recipe that was actually fine (e.g. "the milk" meaning coconut milk). Annoying but safe; the opposite mistake could hurt someone.
+- **Tricky-names test set** — a list of unusual world foods (bagoong, zabaglione…) the team feeds to the safety check on purpose, to prove it hides recipes that use them even when our tables don't know the name. Testers call this an "adversarial" test.
+- **Cooking words list** — ordinary words that appear in recipe steps but aren't foods (stir, pan, golden, pinch). Any other food-like word in the steps must be on the recipe's own ingredient list, or the recipe is hidden.
+- **Snap** — the camera button on the main screen: take or pick a photo and its food joins your list.
+- **Occasion** — the kind of meal you're after (quick weeknight, date night, party…). Picking one steers the recipe ideas.
+- **In season** — produce at its best (and usually cheapest) right now, based on today's date and your hemisphere.
+- **Hemisphere** — the half of the world you live in. Seasons are flipped: December is winter in the north (US, Europe) and summer in the south (Australia, South America).
+- **Favorites** — recipes you've hearted. Saved on your phone; they open without asking the AI.
 - **Free quota** — how many AI requests Google's free tier allows per day. Past it, the app says "today's limit is used up" instead of charging anything.
